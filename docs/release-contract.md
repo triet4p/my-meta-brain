@@ -1,5 +1,16 @@
 # Meta Brain — release and compatibility contract
 
+## Product and support matrix for 2.0.1 (published `v2.0.1`)
+
+2.0.1 is 2.0.0 plus the owner `skills install` command and its five workflow skill packs; no other product change. For internal candidate names, digests, inputs and verification, see the [2.0.1 release record](release-2.0.1.md). Install/upgrade never migrates or resets the vault.
+
+| Product | Public download | Entry and lifecycle |
+| --- | --- | --- |
+| CLI | [MetaBrain-CLI-2.0.1.exe](https://github.com/triet4p/my-meta-brain/releases/download/v2.0.1/MetaBrain-CLI-2.0.1.exe) | Dedicated Windows x64 setup. Installs `cli/MetaBrain.Cli.exe` plus the byte-identical native `cli/metabrain.exe` (workspace-first default), the shared `service/`, `installer/` and `install-state.json`; registers the CLI component only. `--add-to-path` remains an explicit opt-in; a new shell is required and uninstall removes only the entry this installation added. Carries `owner skills install` / `metabrain skills install` for public agent skill packs (local-only, no vault or service). |
+| MCP Server | [MetaBrain-MCP-2.0.1.zip](https://github.com/triet4p/my-meta-brain/releases/download/v2.0.1/MetaBrain-MCP-2.0.1.zip) | Standalone self-contained ZIP with `mcp/MetaBrain.Mcp.exe`, shared `service/`, `package-manifest.json`, `LICENSE`, `RELEASE-NOTES.txt`, `THIRD-PARTY-NOTICES.txt` and dependency license texts. Stdio/JSON-RPC; exactly one of `--data-root <owner data root>` or `--config <service-settings.json>`; the unchanged 26 tools, no owner workspace search. |
+| Document surface | no separate product asset | The existing optional foreground document preview/edit bridge remains compiled into the CLI/shared runtime; no new browser product, web console, WPF build or installer. |
+| Owner UI | none in 2.0.1 | The 1.1.0 WPF product stays frozen and unchanged; `owner-ui` is refused and no old-UI/new-runtime compatibility is claimed. |
+
 ## Product and support matrix for 2.0.0 (published `v2.0.0`)
 
 2.0.0 is the approved G2 default/API cutover: the same two CR03 products — a dedicated CLI setup and a standalone MCP ZIP — with no WPF/UI installer or separate document product. For internal candidate names, digests, inputs and verification, see the [2.0.0 release record](release-2.0.0.md). [`v2.0.0`](https://github.com/triet4p/my-meta-brain/releases/tag/v2.0.0) was published on 2026-11-22 (release id `454321658`). Install/upgrade never migrates or resets the vault; see [OPERATIONS §2](OPERATIONS.md#2-install) and the [migration guide](migration-2.0.0.md) for the workspace default and optional user-PATH registration.
