@@ -1,8 +1,6 @@
 # Meta Brain 2.0.1 — exact local candidate and release-delta record
 
-> **Publication:** `v2.0.1` on GitHub Releases with exactly two renamed public assets — [MetaBrain-CLI-2.0.1.exe](https://github.com/triet4p/my-meta-brain/releases/download/v2.0.1/MetaBrain-CLI-2.0.1.exe) and [MetaBrain-MCP-2.0.1.zip](https://github.com/triet4p/my-meta-brain/releases/download/v2.0.1/MetaBrain-MCP-2.0.1.zip) — byte copies of the frozen candidate below (name mapping only, per the [release contract](release-contract.md#freeze-identity-and-immutability)).
-
-**Status: exact local 2.0.1 candidate assembled and verified from reviewed source; owner-authorized direct publication (no sprint gate cycle for this patch).** Normative sources: [roadmap §7/§8](ROADMAP-2.0.md), [release contract](release-contract.md), [CR03](REQUIREMENTS.md#approved-change-record--cr03-2026-11-01).
+> **Publication:** [`v2.0.1`](https://github.com/triet4p/my-meta-brain/releases/tag/v2.0.1) was published on 2026-12-07 (release id `472573817`, tag target `0e3ab18601`). The public assets are byte copies of the frozen candidate under mapped names: [MetaBrain-CLI-2.0.1.exe](https://github.com/triet4p/my-meta-brain/releases/download/v2.0.1/MetaBrain-CLI-2.0.1.exe) and [MetaBrain-MCP-2.0.1.zip](https://github.com/triet4p/my-meta-brain/releases/download/v2.0.1/MetaBrain-MCP-2.0.1.zip).
 
 ## Candidate identity
 
