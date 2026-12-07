@@ -1,0 +1,27 @@
+<h1>Stage 3: clean intake, encrypted desk, scoped bridge</h1>
+<p class="lede">How outside data enters without smuggling, how your encrypted desk (files, quotes, trash, labels) keeps lineage, and how a tiny self-written loopback bridge lets a browser edit one revision — nothing more.</p>
+
+<div class="story-box">
+<p><strong>Connecting from Stage 2:</strong> knowledge now keeps its integrity once inside. The remaining hole is the door: chat logs, folders, pasted research, and the browser itself. This stage guards the door (enroll → refresh → parse → capture), furnishes the desk inside (workspace + labels), and opens one expiring window to the browser.</p>
+</div>
+
+<h2 id="enroll">Enrollment: look, sign, then fingerprint</h2>
+<p>Enrolling is introduction plus signature: the vault learns the source's identity, fingerprints its bytes (length + digest), and promises to read only those bytes later — registering never means consenting to periodic reads. Folders go preview (RAM-only listing, single-use expiring ticket) → sign <code>ENROLL</code> → re-enumerate and compare byte-for-byte → fingerprint each file → register with a write-ahead journal plus rollback. Traversal is blocked in three layers: ancestors verified reparse-free from the volume root, reparse entries listed-but-never-followed with attributes re-checked at visit time, and every child forced inside the root after <code>GetFullPath</code>. Relocation moves path only when bytes still match; revocation stops the read schedule before stamping.</p>
+
+<h2 id="refresh">Refresh: one schedule, layered vetoes, frozen checkpoints</h2>
+<p>Manual and background reads share one coordinator and one gate that always yields to you. Every source passes an ordered veto chain (revoked → paused → quarantined → opted out → stop requested → folder consent); each stop names its exact reason and the checkpoint stands still. Folder opt-out and lock cancel at a boundary with zero partial bytes. Journals carry four independent facets (availability, preservation, interpretation, derivation) instead of one good/bad label; diagnostics carry code plus offset, never transcript.</p>
+
+<h2 id="parse">Parsing chat logs without misattribution</h2>
+<p>Codex and OMP session files are read one line at a time, one event per line, digest over exact bytes. Authorship comes only from declared fields: Codex counts only role <code>user</code> as your words; OMP additionally requires self-declared <code>attribution: user</code>. Unknown shapes are refused at their exact offset — never silently skipped, never guessed. An unknown format version plants a barrier: preserve the tail, stop interpreting, report the old code on revisit.</p>
+
+<h2 id="capture">Verbatim first, understanding later</h2>
+<p>Research capture writes your pasted text into the encrypted registry before any structuring — a provider failure can never lose the note. Text must be valid UTF-8; missing title/URL/author/date stay unknown (never inferred); URLs are stored, never fetched. Locked vaults refuse without writing plaintext drafts; metadata channels never carry text.</p>
+
+<h2 id="workspace">The desk: new revisions, never rewritten history</h2>
+<p>Revising appends a new content revision and marks old anchors stale at their original revision — quotes are never silently rebound. Rename/move/copy check both tree and node revisions; deletion previews then buries whole groups; restore needs the grave intact and the name free; true purge is a separate confirmed act. Citation anchors pin file + revision + byte span + digest. Backups seal the whole vault or refuse; restores reproduce data but never live authority. Purge-ledger IDs can never be re-registered.</p>
+
+<h2 id="annotate">Labels on exact passages</h2>
+<p>Annotations point at live anchors only, carry no copied bytes, and keep append-only history. Your labels take effect at once; AI suggestions wait pending and need a reasoned accept/reject. Corrections append new history lines with who-when-why.</p>
+
+<h2 id="bridge">One expiring window to the browser</h2>
+<p>The bridge is a hand-written loopback HTTP server on a random port: fixed routes, Host/Origin binding, per-open sessions pinned to file + revision + unlock epoch. Reads re-verify all three; saves pass three gates (session, expected revision, vault) and skip writing when unchanged. A 0.5s monitor collapses the bridge on lock or expiry. The browser is never a workplace: no keys, no authority, no promises about its memory.</p>

@@ -1,0 +1,153 @@
+<h1>CLI command index: look up by job</h1>
+<p class="lede">Every owner command runs as <code>metabrain owner &lt;verb&gt; --control-pipe "&lt;pipe&gt;" ...</code>; each verb has its own <code>--help</code> with exact inputs. This table looks up by job — canonical sequences per job live in <a href="workflows.html">workflows</a>.</p>
+
+<h2 id="vault">Open the vault &amp; know its state</h2>
+<div class="table"><table>
+<thead><tr><th>Command</th><th>When to use</th></tr></thead>
+<tbody>
+<tr><td><code>lifecycle start</code></td><td>Start the background host (attaches to a running one; never two).</td></tr>
+<tr><td><code>lifecycle status</code></td><td>Which host runs, vault locked or open, fetch the control pipe.</td></tr>
+<tr><td><code>owner status</code></td><td>Ask the vault: state, unlock epoch, live sessions.</td></tr>
+<tr><td><code>owner provision</code></td><td>Create a vault: set a passphrase, receive the once-shown recovery code.</td></tr>
+<tr><td><code>owner unlock</code></td><td>Unlock with the passphrase.</td></tr>
+<tr><td><code>owner recover</code></td><td>Unlock with the recovery code when the passphrase is lost.</td></tr>
+<tr><td><code>owner lock</code></td><td>Lock: forget the key, drop agent sessions, stop background reads.</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="memory">Write &amp; read knowledge</h2>
+<div class="table"><table>
+<thead><tr><th>Command</th><th>When to use</th></tr></thead>
+<tbody>
+<tr><td><code>owner library</code></td><td>Search your vault (the server ranks; no manual filtering).</td></tr>
+<tr><td><code>owner memory-create</code></td><td>Record something new (kind, author, evidence all required).</td></tr>
+<tr><td><code>owner memory-revise</code></td><td>Edit at the exact revision (wrong revision is refused, never overwritten).</td></tr>
+<tr><td><code>owner memory-import</code></td><td>Import a ready envelope (technical path, keeps ID/zone).</td></tr>
+<tr><td><code>owner memory-read</code></td><td>Read the exact revision with evidence and lifecycle.</td></tr>
+<tr><td><code>owner feedback-create</code> / <code>owner feedback-read</code></td><td>Write/read remarks about knowledge (right, wrong, stale) kept apart from content.</td></tr>
+<tr><td><code>owner taxonomy</code></td><td>Show the 6-axis vocabulary (explains terms; classifies nothing).</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="proposal">Review AI proposals</h2>
+<div class="table"><table>
+<thead><tr><th>Command</th><th>When to use</th></tr></thead>
+<tbody>
+<tr><td><code>owner proposal-list</code> / <code>owner proposal-read</code></td><td>See the inbox and read exactly what the AI filed.</td></tr>
+<tr><td><code>owner proposal-publish</code></td><td>Publish a proposal into knowledge (AI-written stays AI-written).</td></tr>
+<tr><td><code>owner proposal-reject</code></td><td>Reject with a reason; the pinned record is untouched.</td></tr>
+<tr><td><code>owner declassify-preview</code> / <code>owner declassify-publish</code></td><td>Checked declassification: preview first, then publish.</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="source">Outside sources: enroll &amp; revisit</h2>
+<div class="table"><table>
+<thead><tr><th>Command</th><th>When to use</th></tr></thead>
+<tbody>
+<tr><td><code>owner source-create</code> / <code>owner source-revise</code> / <code>owner source-read</code></td><td>Manual source records (register, edit, read at revision).</td></tr>
+<tr><td><code>owner source-enroll</code></td><td>Enroll one file (fingerprint captured at enrollment).</td></tr>
+<tr><td><code>owner source-folder-enroll</code></td><td>Enroll a folder: preview first, then sign <code>ENROLL</code>.</td></tr>
+<tr><td><code>owner source-folder-refresh-optin</code> / <code>owner source-folder-refresh-optout</code></td><td>Consent to / withdraw periodic reads of a folder.</td></tr>
+<tr><td><code>owner source-refresh-optin</code> / <code>owner source-refresh-optout</code></td><td>Consent to / withdraw periodic reads of one source.</td></tr>
+<tr><td><code>owner source-refresh</code></td><td>Read now (manual pass); the background pass reads every 5s while unlocked.</td></tr>
+<tr><td><code>owner source-ingest</code></td><td>Read one source immediately (technical entry of a pass).</td></tr>
+<tr><td><code>owner source-status</code> / <code>owner source-list</code></td><td>Per-source life state (reading / paused / missing / stale).</td></tr>
+<tr><td><code>owner source-pause</code> / <code>owner source-resume</code></td><td>Pause / resume one source.</td></tr>
+<tr><td><code>owner source-relocate</code></td><td>Move a file (bytes must match the old fingerprint).</td></tr>
+<tr><td><code>owner source-revoke</code></td><td>Revoke a source (stop the read schedule first, stamp second).</td></tr>
+<tr><td><code>owner source-raw-preservation-optin</code> / <code>owner source-raw-preservation-optout</code></td><td>Keep / stop keeping a source's encrypted raw bytes.</td></tr>
+<tr><td><code>owner source-preserved-record-read</code></td><td>Read back a kept raw record (exact offset, unexpired).</td></tr>
+<tr><td><code>owner source-mapping-submit</code> / <code>owner source-mapping-resolve</code></td><td>File / decide a quarantined unclear-zone source.</td></tr>
+<tr><td><code>owner source-snapshot-list</code> / <code>owner source-snapshot-preserve</code> / <code>owner source-snapshot-read</code> / <code>owner source-snapshot-retain</code> / <code>owner source-snapshot-purge</code></td><td>Source snapshots: list, keep, read, retain a history revision, clean up.</td></tr>
+<tr><td><code>owner research-capture</code> / <code>owner research-read</code></td><td>Save research text verbatim / read it back word for word.</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="workspace">Encrypted desk</h2>
+<div class="table"><table>
+<thead><tr><th>Command</th><th>When to use</th></tr></thead>
+<tbody>
+<tr><td><code>metabrain open</code></td><td>Open a file in the browser to edit (expiring session; lock kills the bridge).</td></tr>
+<tr><td><code>metabrain search</code></td><td>Hybrid literal + semantic search across the desk.</td></tr>
+<tr><td><code>owner workspace-status</code> / <code>owner workspace-tree</code></td><td>Desk health / folder tree.</td></tr>
+<tr><td><code>owner workspace-mkdir</code> / <code>owner workspace-import</code></td><td>Create a folder / bring an outside file onto the desk.</td></tr>
+<tr><td><code>owner workspace-read</code> / <code>owner workspace-revise</code></td><td>Read the exact revision / revise to a new one (wrong revision refused).</td></tr>
+<tr><td><code>owner workspace-rename</code> / <code>owner workspace-move</code> / <code>owner workspace-copy</code></td><td>Rename / move / copy (checks both tree and node revisions).</td></tr>
+<tr><td><code>owner workspace-anchor-create</code> / <code>owner workspace-anchor-list</code></td><td>Pin an anchor to a live revision's exact span / list anchors.</td></tr>
+<tr><td><code>owner workspace-delete-preview</code> / <code>owner workspace-delete</code></td><td>Preview what deletion buries / bury the whole group.</td></tr>
+<tr><td><code>owner workspace-tombstones</code> / <code>owner workspace-restore</code></td><td>List graves / restore the whole group.</td></tr>
+<tr><td><code>owner workspace-purge-preview</code> / <code>owner workspace-purge</code></td><td>Preview what is lost / truly delete (separate act from burial).</td></tr>
+<tr><td><code>owner workspace-export-preview</code> / <code>owner workspace-export</code></td><td>Preview / carry a branch outside.</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="annotation">Labels, lifecycle, reminders</h2>
+<div class="table"><table>
+<thead><tr><th>Command</th><th>When to use</th></tr></thead>
+<tbody>
+<tr><td><code>owner cognitive-annotation-create</code> / <code>owner cognitive-annotation-list</code> / <code>owner cognitive-annotation-read</code> / <code>owner cognitive-annotation-query</code></td><td>Label an anchor / list / read / find labels.</td></tr>
+<tr><td><code>owner cognitive-annotation-correct</code></td><td>Fix a label (appends a history entry).</td></tr>
+<tr><td><code>owner cognitive-annotation-accept</code> / <code>owner cognitive-annotation-reject</code></td><td>Accept / reject an AI suggestion (rejection requires a reason).</td></tr>
+<tr><td><code>owner lifecycle-create</code> / <code>owner lifecycle-read</code> / <code>owner lifecycle-retained-read</code></td><td>Attach lifecycle to a record/label; read state; read a kept history revision.</td></tr>
+<tr><td><code>owner lifecycle-publish</code> / <code>owner lifecycle-reject</code> / <code>owner lifecycle-withdraw</code> / <code>owner lifecycle-repropose</code></td><td>Publish / reject / withdraw / re-propose.</td></tr>
+<tr><td><code>owner lifecycle-question-resolve</code> / <code>owner lifecycle-question-reopen</code></td><td>Close / reopen a question (an AI answer never closes it).</td></tr>
+<tr><td><code>owner lifecycle-intention-complete</code> / <code>owner lifecycle-intention-cancel</code> / <code>owner lifecycle-intention-supersede</code></td><td>Finish / cancel / supersede an intention (supersede names the replacement).</td></tr>
+<tr><td><code>owner lifecycle-intention-notify</code> / <code>owner lifecycle-intention-acknowledge</code></td><td>Mark notified / acknowledged (never means done).</td></tr>
+<tr><td><code>owner lifecycle-validity-set</code> / <code>owner lifecycle-retain</code></td><td>Set a time validity / keep a history revision.</td></tr>
+<tr><td><code>owner intentions</code> / <code>owner intention-trigger-set</code> / <code>owner intention-trigger-clear</code> / <code>owner intention-context-set</code> / <code>owner intention-context-disable</code> / <code>owner intention-schedule-run</code></td><td>List intentions; set/clear time triggers and context triggers; run the schedule now.</td></tr>
+<tr><td><code>owner recall-apply</code> / <code>owner recall-read</code></td><td>Pin / demote / archive / restore a suggestion; see what you set.</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="relation">Relations between records</h2>
+<div class="table"><table>
+<thead><tr><th>Command</th><th>When to use</th></tr></thead>
+<tbody>
+<tr><td><code>owner relation-create</code></td><td>Link two ends (declare the kind: related / supports / supersedes...).</td></tr>
+<tr><td><code>owner relation-accept</code> / <code>owner relation-reject</code></td><td>Accept / reject a link (with a reason).</td></tr>
+<tr><td><code>owner relation-unlink</code> / <code>owner relation-relink</code></td><td>Remove (back to proposed, never self-accepts) / re-link.</td></tr>
+<tr><td><code>owner relation-read</code> / <code>owner relation-list</code></td><td>Read / list relations (endpoints on new revisions flag review).</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="share">Scoped sharing with agents</h2>
+<div class="table"><table>
+<thead><tr><th>Command</th><th>When to use</th></tr></thead>
+<tbody>
+<tr><td><code>owner collection-set</code> / <code>owner collections</code></td><td>Group records by topic (grouping grants no rights).</td></tr>
+<tr><td><code>owner catalog-preview</code> / <code>owner catalog-publish</code> / <code>owner catalog-list</code> / <code>owner catalog-withdraw</code> / <code>owner catalog-query</code></td><td>Preview / publish / list / withdraw / query the public catalog.</td></tr>
+<tr><td><code>owner request-preview</code> / <code>owner request-approve</code> / <code>owner request-reject</code></td><td>Inspect a request's real content / narrowed approve / reject.</td></tr>
+<tr><td><code>owner requests</code> / <code>owner request-status</code> / <code>owner request</code></td><td>List requests / check status / (agent side) file a request.</td></tr>
+<tr><td><code>owner redeem</code> / <code>owner sessions</code> / <code>owner session</code> / <code>owner revoke-session</code> / <code>owner authorize</code></td><td>Redeem a token / list sessions / inspect / revoke / check rights.</td></tr>
+<tr><td><code>owner workspace-share-preview</code> / <code>owner workspace-share-narrow</code> / <code>owner workspace-share-approve</code> / <code>owner workspace-share-reject</code> / <code>owner workspace-share-grants</code> / <code>owner workspace-share-revoke</code></td><td>Folder sharing: preview → narrow → approve / reject → grants → revoke.</td></tr>
+<tr><td><code>owner workspace-context-pack-preview</code> / <code>owner workspace-context-pack-approve</code> / <code>owner workspace-context-pack-reject</code> / <code>owner workspace-context-pack-grants</code> / <code>owner workspace-context-pack-revoke</code></td><td>Context packs for agents: same preview-approve-revoke order.</td></tr>
+<tr><td><code>owner workspace-agent-recall-preview</code> / <code>owner workspace-agent-recall-approve</code> / <code>owner workspace-agent-recall-reject</code> / <code>owner workspace-agent-recall-grants</code> / <code>owner workspace-agent-recall-revoke</code></td><td>Purpose-bound agent recall: same preview-approve-revoke order.</td></tr>
+<tr><td><code>owner agent-catalog-list</code> / <code>owner agent-search</code> / <code>owner agent-collection-view</code> / <code>owner agent-read</code> / <code>owner agent-context-pack</code> / <code>owner agent-workspace-recall</code> / <code>owner agent-brief</code> / <code>owner agent-feedback</code></td><td>Agent side: catalog, search, reads, context packs, briefs, feedback.</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="search">Search &amp; indexes</h2>
+<div class="table"><table>
+<thead><tr><th>Command</th><th>When to use</th></tr></thead>
+<tbody>
+<tr><td><code>owner index-status</code> / <code>owner index-rebuild</code></td><td>Knowledge-index freshness / rebuild from the source.</td></tr>
+<tr><td><code>owner workspace-index-status</code> / <code>owner workspace-index-rebuild</code> / <code>owner workspace-index-anchors</code></td><td>Passage index: status / rebuild / anchors.</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="ops">Backups, true deletion, upgrades, health</h2>
+<div class="table"><table>
+<thead><tr><th>Command</th><th>When to use</th></tr></thead>
+<tbody>
+<tr><td><code>owner backup</code> / <code>owner restore</code> / <code>owner restore-with-recovery-code</code></td><td>Sealed backup / restore (live authority never carries over).</td></tr>
+<tr><td><code>owner export</code></td><td>Carry the vault away (separate checked path).</td></tr>
+<tr><td><code>owner migration-preview</code> / <code>owner migration-execute</code> / <code>owner migration-report</code> / <code>owner migration-resume</code> / <code>owner migration-export</code></td><td>Vault migration: preview → run → report → resume → export.</td></tr>
+<tr><td><code>owner migration-purge-preview</code> / <code>owner migration-purge</code> / <code>owner migration-purge-resume</code></td><td>Post-migration cleanup: preview → clean → continue.</td></tr>
+<tr><td><code>owner purge-preview</code> / <code>owner purge-confirm</code> / <code>owner purge-resume</code></td><td>True deletion: see what goes → confirm → continue if interrupted.</td></tr>
+<tr><td><code>owner upgrade</code> / <code>owner upgrade-with-recovery-code</code> / <code>owner rollback</code> / <code>owner rollback-with-recovery-code</code></td><td>Vault format upgrade (rollback point first) / roll back on trouble.</td></tr>
+<tr><td><code>owner health</code> / <code>owner audit</code> / <code>owner diagnostics</code> / <code>owner retention</code></td><td>Operational health / audit log / code-plus-offset diagnostics / retention policy.</td></tr>
+<tr><td><code>owner job-create</code> / <code>owner job-start</code> / <code>owner job-cancel</code> / <code>owner job-status</code> / <code>owner job-list</code> / <code>owner job-ledger</code></td><td>Model jobs (approved, cost-capped): create / run / cancel / inspect / ledger.</td></tr>
+<tr><td><code>owner provider-config</code> / <code>owner provider-status</code></td><td>Model provider configuration / status.</td></tr>
+<tr><td><code>owner schedule-set</code> / <code>owner schedule-disable</code> / <code>owner schedule-status</code> / <code>owner schedule-run</code></td><td>Synthesis schedule: set / disable / inspect / run now.</td></tr>
+</tbody>
+</table></div>

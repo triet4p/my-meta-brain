@@ -1,0 +1,24 @@
+<h1>Stage 5: one house, one owner, steady rounds</h1>
+<p class="lede">How the house stays standing: one shared host everyone attaches to, four background rounds on one law, sealed backups that restore data but never live authority, a purge ledger that never forgets, lossless upgrades, and an installer that touches no system rights.</p>
+
+<div class="story-box">
+<p><strong>Connecting from Stage 4:</strong> knowledge is now stored, found and shared correctly. What remains is time: processes restarting, PIDs recycled, disks filling, formats aging, owners asking “is it still healthy?”. This stage is the caretaker.</p>
+</div>
+
+<h2 id="house">One house, one owner</h2>
+<p>CLI and agent bridge attach to a single background host; concurrent launches serialize on a start claim so two writers never exist. The host record holds PID plus process start time — a recycled PID is never mistaken for the running host, and malformed records mean “no host”. Stop requests are files scoped to one instance's runtime directory; replacing a host clears the predecessor's pending stop. Lifecycle failures report a stable machine-readable code plus your next action. Only ordinary files with ordinary permissions are ever created.</p>
+
+<h2 id="rounds">Four rounds, one law</h2>
+<p>Source refresh, passage-index build, intention schedule and synthesis schedule all run only while unlocked, yield the shared gate to your requests, drop leases when the epoch moved, and retry from persisted checkpoints after fail-closed errors. The refresh pass shares the exact manual coordinator and consent law; the index pass coalesces mutations with a process-memory-only model path; the intention pass holds no key, queue or data; the synthesis pass runs at most one bounded job when its schedule is enabled and due — and a missed slot is never caught up in bulk.</p>
+
+<h2 id="backup">Sealed backups, authority-free restores</h2>
+<p>A backup is one encrypted file openable with your passphrase or recovery code — and nobody else's. An undecryptable record refuses the whole backup rather than silently omitting your bytes. Restore reproduces IDs, zones, revisions, relations and deletion state, but never live authority: no grants, no sessions, used tokens stay used. Operational state travels along so a restored vault is complete; a pre-purge backup still holds that moment's audit bytes.</p>
+
+<h2 id="purge">The ledger that never forgets a deletion</h2>
+<p>Purge intents reserve IDs forever (bounded counts and reason length); the authority never reads content and never deletes — deletion lives in the application purge path. Every create/import/revise/catalog mapping consults the ledger so nothing resurrects a purged ID, including through backup restore. Workspace purges share the same ledger and zone rule.</p>
+
+<h2 id="schema-upgrade">Upgrades that lose nothing</h2>
+<p>Only files with older content schemas are rewritten, keeping ID, zone, envelope and exact revision — only the inner content schema changes; the key envelope and manifest are untouched. Every file to change is copied into an encrypted rollback point first, and the journal records only names, versions, revisions and ciphertext hashes. A killed run completes or rolls back on next start; owner-changed files are kept and reported skipped; a foreign vault ID refuses. Verify-then-report closes every run.</p>
+
+<h2 id="install-layout">An installer that rearranges nothing</h2>
+<p>Separate compartments for service, CLI and MCP, a state file and a data-root marker; optional PATH registration; per-product uninstall; a reparse-point install root is refused. Service start/stop/status and control-pipe discovery follow the same layout. No ACL, ownership, autostart, registry or service-registration changes — ever.</p>

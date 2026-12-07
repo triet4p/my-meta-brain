@@ -2,6 +2,7 @@ using System.ComponentModel;
 using System.Diagnostics;
 using System.Globalization;
 using System.Security.Cryptography;
+using System.Net.Http;
 using System.Text;
 using System.Text.Json;
 using MetaBrain.Application;
@@ -42,6 +43,14 @@ internal static class OwnerControlCli
 
         try
         {
+            // `skills` is a local product group: it reaches no vault, pipe or
+            // service and mints no authority. Network egress happens only here,
+            // explicitly requested, to fetch one public skill file.
+            if (string.Equals(args[0], "skills", StringComparison.Ordinal))
+            {
+                return await SkillsAsync(args[1..]).ConfigureAwait(false);
+            }
+
             var options = CommandOptions.Parse(args[1..]);
             return args[0] switch
             {
@@ -277,6 +286,215 @@ internal static class OwnerControlCli
         Console.WriteLine("Facets can overlap on a revision-pinned passage; they do not replace kind, provenance, evidence or abstraction level.");
         Console.WriteLine("This command describes the vocabulary; it does not classify, save, review or search passages.");
         return 0;
+    }
+
+    // `skills install` fetches one public agent skill pack (SKILL.md) from a
+    // GitHub repo's skills/ folder into a project directory. It is local-only:
+    // no control pipe, no vault read, no service call. The download must be a
+    // UTF-8 skill file whose frontmatter names the requested skill, otherwise
+    // nothing is written.
+    private static readonly HttpClient SkillsHttpClient = new() { Timeout = TimeSpan.FromSeconds(30) };
+
+    private const int SkillsMaximumFileBytes = 256 * 1024;
+
+    private const string SkillsInstallHelp = "skills install --source github:<owner>/<repo>[@<ref>] --skill <name> --into <dir> [--overwrite true]: install one public agent skill pack (SKILL.md) from that repo's skills/ folder into <dir>/<name>/ (default ref main). Local only: no vault, no pipe, no service. Refuses an existing SKILL.md without --overwrite true; refuses a download that is not a UTF-8 skill file with matching frontmatter.";
+
+    private static async Task<int> SkillsAsync(string[] args)
+    {
+        if (args.Length == 0 || IsHelp(args[0]) || (args.Length >= 2 && IsHelp(args[1])))
+        {
+            Console.Error.WriteLine(SkillsInstallHelp);
+            return 2;
+        }
+
+        if (!string.Equals(args[0], "install", StringComparison.Ordinal))
+        {
+            Console.Error.WriteLine($"ERROR unknown_command: skills {args[0]} is not a skills command.");
+            Console.Error.WriteLine("HINT run `owner skills --help` for the exact inputs.");
+            return 2;
+        }
+
+        return await SkillsInstallAsync(CommandOptions.Parse(args[1..])).ConfigureAwait(false);
+    }
+
+    private static async Task<int> SkillsInstallAsync(CommandOptions options)
+    {
+        options.RequireOnly("--source", "--skill", "--into", "--overwrite");
+        var source = options.Required("--source");
+        var skill = options.Required("--skill");
+        var into = options.Required("--into");
+        var overwrite = options.Optional("--overwrite");
+        if (overwrite is not null && !string.Equals(overwrite, "true", StringComparison.Ordinal))
+        {
+            return Usage();
+        }
+
+        if (!TryParseSkillsSource(source, out var owner, out var repo, out var reference) ||
+            !IsValidSkillName(skill))
+        {
+            return Usage();
+        }
+
+        string targetFile;
+        try
+        {
+            targetFile = Path.GetFullPath(Path.Combine(into, skill, "SKILL.md"));
+        }
+        catch (Exception ex) when (ex is ArgumentException or NotSupportedException or PathTooLongException)
+        {
+            return Usage();
+        }
+
+        if (File.Exists(targetFile) && overwrite is null)
+        {
+            Console.Error.WriteLine($"ERROR skills_target_exists: {targetFile} already exists; pass --overwrite true to replace it.");
+            return 3;
+        }
+
+        var url = $"https://raw.githubusercontent.com/{owner}/{repo}/{reference}/skills/{skill}/SKILL.md";
+        string content;
+        try
+        {
+            content = await DownloadSkillAsync(url).ConfigureAwait(false);
+        }
+        catch (HttpRequestException ex)
+        {
+            Console.Error.WriteLine($"ERROR skills_download_failed: could not fetch {url} ({ex.StatusCode?.ToString() ?? "transport"}).");
+            return ex.StatusCode == System.Net.HttpStatusCode.NotFound ? 3 : 1;
+        }
+        catch (TaskCanceledException)
+        {
+            Console.Error.WriteLine($"ERROR skills_download_failed: timed out fetching {url}.");
+            return 1;
+        }
+        catch (InvalidDataException)
+        {
+            Console.Error.WriteLine($"ERROR skills_source_invalid: {url} is not a usable UTF-8 skill file.");
+            return 3;
+        }
+
+        if (!HasMatchingSkillFrontmatter(content, skill))
+        {
+            Console.Error.WriteLine($"ERROR skills_source_invalid: {url} is not a skill file named '{skill}'.");
+            return 3;
+        }
+
+        try
+        {
+            Directory.CreateDirectory(Path.GetDirectoryName(targetFile)!);
+            await File.WriteAllTextAsync(targetFile, content, new UTF8Encoding(encoderShouldEmitUTF8Identifier: false)).ConfigureAwait(false);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or NotSupportedException)
+        {
+            Console.Error.WriteLine($"ERROR skills_write_failed: could not write {targetFile} ({ex.GetType().Name}).");
+            return 4;
+        }
+
+        Console.WriteLine($"Installed skill '{skill}' from github:{owner}/{repo}@{reference} to {targetFile} ({content.Length} chars).");
+        return 0;
+    }
+
+    private static bool TryParseSkillsSource(string source, out string owner, out string repo, out string reference)
+    {
+        owner = string.Empty;
+        repo = string.Empty;
+        reference = "main";
+        const string prefix = "github:";
+        if (!source.StartsWith(prefix, StringComparison.Ordinal))
+        {
+            return false;
+        }
+
+        var remainder = source[prefix.Length..];
+        var atIndex = remainder.IndexOf('@');
+        if (atIndex >= 0)
+        {
+            reference = remainder[(atIndex + 1)..];
+            remainder = remainder[..atIndex];
+            if (!IsSkillsPathSegment(reference))
+            {
+                return false;
+            }
+        }
+
+        var slashIndex = remainder.IndexOf('/');
+        if (slashIndex <= 0 || slashIndex == remainder.Length - 1 || remainder.IndexOf('/', slashIndex + 1) >= 0)
+        {
+            return false;
+        }
+
+        owner = remainder[..slashIndex];
+        repo = remainder[(slashIndex + 1)..];
+        return IsSkillsPathSegment(owner) && IsSkillsPathSegment(repo);
+    }
+
+    private static bool IsSkillsPathSegment(string value) =>
+        value.Length is > 0 and <= 64 && value.All(c => char.IsAsciiLetterOrDigit(c) || c is '_' or '.' or '-');
+
+    private static bool IsValidSkillName(string value) =>
+        value.Length is > 0 and <= 64 &&
+        char.IsAsciiLetterLower(value[0]) &&
+        value.All(c => char.IsAsciiLetterLower(c) || char.IsAsciiDigit(c) || c == '-');
+
+    private static async Task<string> DownloadSkillAsync(string url)
+    {
+        using var response = await SkillsHttpClient.GetAsync(url, HttpCompletionOption.ResponseHeadersRead).ConfigureAwait(false);
+        if (response.StatusCode == System.Net.HttpStatusCode.NotFound)
+        {
+            throw new HttpRequestException("Skill file not found.", null, response.StatusCode);
+        }
+
+        response.EnsureSuccessStatusCode();
+        using var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
+        using var buffer = new MemoryStream();
+        var chunk = new byte[8192];
+        var total = 0;
+        int read;
+        while ((read = await stream.ReadAsync(chunk).ConfigureAwait(false)) > 0)
+        {
+            total += read;
+            if (total > SkillsMaximumFileBytes)
+            {
+                throw new InvalidDataException("Skill file exceeds the size cap.");
+            }
+
+            buffer.Write(chunk, 0, read);
+        }
+
+        try
+        {
+            return new UTF8Encoding(encoderShouldEmitUTF8Identifier: false, throwOnInvalidBytes: true).GetString(buffer.ToArray());
+        }
+        catch (DecoderFallbackException ex)
+        {
+            throw new InvalidDataException("Skill file is not valid UTF-8.", ex);
+        }
+    }
+
+    private static bool HasMatchingSkillFrontmatter(string content, string skill)
+    {
+        var lines = content.Split('\n');
+        if (lines.Length < 3 || !string.Equals(lines[0].Trim(), "---", StringComparison.Ordinal))
+        {
+            return false;
+        }
+
+        var named = false;
+        for (var index = 1; index < lines.Length && index <= 20; index++)
+        {
+            var line = lines[index].Trim();
+            if (string.Equals(line, "---", StringComparison.Ordinal))
+            {
+                return named;
+            }
+
+            if (string.Equals(line, "name: " + skill, StringComparison.Ordinal))
+            {
+                named = true;
+            }
+        }
+
+        return false;
     }
 
     private static async Task<int> StatusAsync(CommandOptions options)
@@ -11958,6 +12176,7 @@ internal static class OwnerControlCli
             Console.Error.WriteLine("  workspace: workspace-status|workspace-tree|workspace-search|workspace-mkdir|workspace-import|workspace-revise|workspace-read|workspace-rename|workspace-move|workspace-copy|workspace-delete-preview|workspace-delete|workspace-restore|workspace-tombstones|workspace-anchor-create|workspace-anchor-list|workspace-index-status|workspace-index-rebuild|workspace-index-anchors|workspace-purge-preview|workspace-purge|workspace-export-preview|workspace-export");
             Console.Error.WriteLine("  document (top-level): open <file-id> — foreground loopback browser preview/edit of one workspace file at one content revision");
             Console.Error.WriteLine("  taxonomy: taxonomy — explain the cognitive facet vocabulary (local, no vault required)");
+            Console.Error.WriteLine("  skills: skills install -- install one public agent skill pack from GitHub into a project (local: no vault, pipe or service required)");
             Console.Error.WriteLine("  capture: memory-create|memory-revise|memory-import|memory-read|read|write|source-create|source-revise|source-read|research-capture|research-read|feedback-create|feedback-read");
             Console.Error.WriteLine("  library: library|memory-read|source-read|research-read|relation-read|lifecycle-read|lifecycle-retained-read|cognitive-annotation-list|cognitive-annotation-query|cognitive-annotation-read|recall-read|review-list|review-record|index-status|index-rebuild");
             Console.Error.WriteLine("  review: cognitive-annotation-create|cognitive-annotation-correct|cognitive-annotation-accept|cognitive-annotation-reject|proposal-list|proposal-read|proposal-publish|proposal-reject|lifecycle-publish|lifecycle-reject|lifecycle-withdraw|lifecycle-repropose|lifecycle-question-resolve|lifecycle-question-reopen|relation-list|relation-read|relation-create|relation-accept|relation-reject|relation-unlink|relation-relink|declassify-preview|declassify-publish|declassify-proposal-publish");
@@ -11980,6 +12199,7 @@ internal static class OwnerControlCli
     private static string? CommandHelpText(string verb) => verb switch
     {
         "taxonomy" => "owner taxonomy: describe the six cognitive facets and safeguards locally; this command does not save classifications.",
+        "skills" => "owner skills install --source github:<owner>/<repo>[@<ref>] --skill <name> --into <dir> [--overwrite true]: install one public agent skill pack (SKILL.md) from that repo's skills/ folder into <dir>/<name>/ (default ref main). Local only: no vault, no pipe, no service; refuses existing files without --overwrite true and non-skill downloads.",
         "open" => "open <file-id> --control-pipe <pipe> [--revision <n>] [--anchor-offset <bytes> --anchor-length <bytes> --anchor-sha256 <digest>] [--no-browser] [--lifetime-seconds <n>]: foreground loopback browser session for exactly one workspace file and content revision. An anchor must match the live revision and its exact byte-range digest; the browser starts at that selected location. Requires the unlocked vault; Ctrl+C, the explicit lifetime or lock ends reads/saves. UTF-8 markdown/CSV/JSONL/plain text is editable with explicit expected-revision save; other encodings/formats are shown read-only. No key, file path or general owner API reaches the browser.",
         "status" => "owner status --control-pipe <pipe>: vault state of the running shared host (locked/unlocked/uninitialized), plus format/rollback state. Read-only.",
         "provision" => "owner provision --control-pipe <pipe>: first-time vault setup. Prompts twice for the new passphrase (min 12 chars); prints the recovery key once — store it outside the vault.",

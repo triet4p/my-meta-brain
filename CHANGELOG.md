@@ -4,6 +4,10 @@ All notable changes to Meta Brain are documented here.
 
 ## [Unreleased]
 
+### Added
+
+- Added `skills install` to the owner CLI (`metabrain skills install` / `owner skills install`): installs one public agent skill pack (SKILL.md) from a GitHub repo's `skills/` folder into a project directory. Local-only with no vault, pipe or service involvement; refuses an existing SKILL.md without `--overwrite true` and refuses downloads that are not UTF-8 skill files with matching frontmatter.
+
 ### Fixed
 
 - Restored version-only GitHub download filenames for the 1.8.0 and 2.0.0 CLI setup and MCP ZIP. Asset bytes, SHA-256 digests and release tags are unchanged.

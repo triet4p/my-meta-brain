@@ -1,0 +1,6 @@
+<h1>Trust &amp; Data Boundary: two doors, one key lifecycle</h1>
+<p>How <code>ControlPipe</code> and <code>AgentPipe</code> stay apart, how Windows SID picks the principal, how the key lives and dies with the unlock epoch, and how DPAPI carries tokens without the server ever storing them.</p>
+<p><a href="diagrams/trust-boundary-diagram.html">Open full screen ↗</a></p>
+<iframe class="diagram-frame" src="diagrams/trust-boundary-diagram.html" title="Meta Brain trust and data boundary" loading="lazy"></iframe>
+<h2 id="how-to-read">How to read it</h2>
+<p>Follow the key from passphrase to zeroed memory, and the token from owner approval to single-use redemption. Every boundary node opens the check that enforces it (SID verify, channel allowlist, tombstone-before-disclosure, authorize-decrypt-reauthorize). The full call order is in <a href="uml-seq1.html">Stage 1 Sequence</a>.</p>

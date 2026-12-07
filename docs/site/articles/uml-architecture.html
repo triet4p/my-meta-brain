@@ -1,0 +1,6 @@
+<h1>Component &amp; Runtime: processes, pipes, stores</h1>
+<p>What actually runs: real processes, versioned local pipes, the loopback bridge, encrypted datastores with write ownership — plus explicit callouts for decoy and frozen-legacy paths.</p>
+<p><a href="diagrams/architecture-diagram.html">Open full screen ↗</a></p>
+<iframe class="diagram-frame" src="diagrams/architecture-diagram.html" title="Meta Brain component and runtime architecture" loading="lazy"></iframe>
+<h2 id="how-to-read">How to read it</h2>
+<p>One shared host (<code>MetaBrain.Connections</code>) serves the CLI, the MCP bridge and the browser bridge; nobody else holds keys or writes the vault. Click any box for entrypoints and write ownership. The frozen <code>OwnerUi</code> region is marked legacy — do not read it as current behavior. Data flow continues in <a href="uml-seq1.html">Stage 1 Sequence</a>.</p>

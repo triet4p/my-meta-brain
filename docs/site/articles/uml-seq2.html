@@ -1,0 +1,6 @@
+<h1>Stage 2 Sequence: write to relation, end to end</h1>
+<p>The knowledge cadence: owner write with optimistic concurrency → agent proposal with deterministic idempotency → crash-resumable owner review → lifecycle plus recall-apart-from-content → relations with cycle guard and read-time review.</p>
+<p><a href="diagrams/stage-2-sequence-diagram.html">Open full screen ↗</a></p>
+<iframe class="diagram-frame" src="diagrams/stage-2-sequence-diagram.html" title="Meta Brain Stage 2 sequence" loading="lazy"></iframe>
+<h2 id="how-to-read">How to read it</h2>
+<p>Click each step band for anchors and guards (CAS fail-closed, payload-hash replay vs 409, semantic resume, both-endpoints-or-nothing reads). Narrative companion: <a href="stage-2.html">Stage 2</a>.</p>

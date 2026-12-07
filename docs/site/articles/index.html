@@ -1,0 +1,27 @@
+<h1>Meta Brain: your memory, your call</h1>
+<p class="lede">An encrypted, local-first personal vault you hold the keys to: a CLI for the owner, MCP for scoped agents. This guide moves from plain business language to exact commands, every step backed by source code.</p>
+
+<div class="story-box">
+<p><strong>Why the system has to be shaped exactly like this:</strong> you jot down “should we add RAM to Redis?”, an AI proposes an answer, then you lock the machine and go to sleep. In the morning three questions need correct answers: which sentence is yours and which is the AI's? Who may read this note — even if the machine is lost? And if two people edit at once, who wins without losing anyone's words? Meta Brain answers with three locks: separate author from recorder (Stage 2), fully encrypted with lock-means-forget-the-key (Stage 1), and edits accepted only at the exact revision (Stage 2–3).</p>
+</div>
+
+<div class="start">
+<p><a href="overview.html"><strong>1. Overview &amp; Map</strong></a> — The big picture: which actors, which boundaries, which order to learn.</p>
+<p><a href="install.html"><strong>2. Install &amp; Use</strong></a> — From release download to first unlock, then business workflows task by task.</p>
+<p><a href="reference.html"><strong>3. Reference</strong></a> — CLI command index, machines/stores, error codes, project skills.</p>
+</div>
+
+<h2 id="stages">The 5-stage path</h2>
+<div class="table"><table>
+<thead><tr><th>Stage</th><th>Scope</th><th>Core question</th></tr></thead>
+<tbody>
+<tr><td><a href="stage-1.html"><strong>Stage 1</strong></a></td><td>Vault, IPC &amp; scoped auth</td><td>Who may touch what? What does lock forget?</td></tr>
+<tr><td><a href="stage-2.html"><strong>Stage 2</strong></a></td><td>Epistemic core &amp; relations</td><td>Whose words? What evidence? Who wins a clash?</td></tr>
+<tr><td><a href="stage-3.html"><strong>Stage 3</strong></a></td><td>Ingestion, workspace &amp; bridge</td><td>How does outside data enter cleanly?</td></tr>
+<tr><td><a href="stage-4.html"><strong>Stage 4</strong></a></td><td>Encrypted search &amp; recall</td><td>Literal or semantic search without leaks? Stale?</td></tr>
+<tr><td><a href="stage-5.html"><strong>Stage 5</strong></a></td><td>Operations &amp; maintenance</td><td>One house one owner, backups, true delete, upgrades?</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="how-to-read">Every word has a code witness</h2>
+<p>Each walkthrough names files and line ranges read directly from the repository (<a href="repo:docs/learn/README.md">docs/learn/README.md</a> is the original learning map; the deep notes stay in Vietnamese). Command names, error codes and class names are kept verbatim in <code>code</code> so lookup matches the source exactly.</p>

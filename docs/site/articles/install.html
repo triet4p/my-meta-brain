@@ -1,0 +1,29 @@
+<h1>Installation: from download to first unlock</h1>
+<p class="lede">Standardized from <a href="repo:website/scenarios.html">website/scenarios.html</a>: Windows x64 only, no SDK/.NET/PowerShell needed; the installer is unsigned, so verify the SHA-256 from a trusted source — never disable SmartScreen/Defender.</p>
+
+<h2 id="downloads">Step 1 — Download the right packages</h2>
+<p>Current release <code>v2.0.0</code> (Windows x64): a <strong>CLI installer</strong> for the vault owner and an <strong>MCP ZIP</strong> for agents. The two packages are independent; you are not required to use both. Download from the project's official release page (release status in <a href="repo:docs/release-2.0.0.md">docs/release-2.0.0.md</a>) and check the published SHA-256 before running anything.</p>
+
+<h2 id="layout">Step 2 — Know the layout after install</h2>
+<p>One install root holds separate compartments: <code>service</code> (the background process <code>MetaBrain.Connections.exe</code>), <code>cli</code> (<code>metabrain.exe</code> / <code>MetaBrain.Cli.exe</code>), <code>mcp</code> (agent bridge), a state file and the data-root marker. Adding to <code>PATH</code> is optional. Installation only creates ordinary files and folders — no permission changes, no autostart hooks. See <a href="stage-5.html#install-layout">Stage 5, section 6</a>.</p>
+
+<h2 id="start">Step 3 — Start the host and check it</h2>
+<p>Every command goes through a single background host (Stage 5, section 1). First-time sequence:</p>
+<ol>
+<li><code>metabrain lifecycle start --data-root "&lt;data-root&gt;"</code> — start the host (attaches to an already running one; never two hosts).</li>
+<li><code>metabrain lifecycle status --data-root "&lt;data-root&gt;"</code> — must report a running host and a <code>locked</code> vault (the default at startup).</li>
+<li><code>metabrain owner provision --control-pipe "&lt;control-pipe&gt;"</code> — create the vault: set a passphrase (12+ characters) and receive the <strong>recovery code shown exactly once</strong> — store it somewhere safe; losing it loses the vault.</li>
+<li><code>metabrain owner unlock --control-pipe "&lt;control-pipe&gt;"</code> — unlock with the passphrase (forgot it: <code>owner recover</code> with the recovery code).</li>
+<li><code>metabrain owner status --control-pipe "&lt;control-pipe&gt;"</code> — confirm <code>unlocked</code>.</li>
+<li><code>metabrain owner lock --control-pipe "&lt;control-pipe&gt;"</code> — lock: forget the key, drop agent sessions, stop background reads.</li>
+</ol>
+<p>Every command has its own <code>--help</code> (<code>metabrain owner --help</code> lists groups, <code>metabrain owner &lt;verb&gt; --help</code> lists exact inputs). Look everything up in the <a href="commands.html">command index</a>.</p>
+
+<h2 id="mcp">Step 4 — Connect an agent (optional)</h2>
+<p>Unzip the MCP package and point the MCP bridge at the same data root so it shares the host with the CLI. Agents start with zero rights: to read they send a request, you run <code>owner request-preview</code> then <code>owner request-approve</code> (narrowed scope), and the agent redeems the token once for a session. Full flow in <a href="workflows.html#share-agent">sharing with an agent</a> and <a href="stage-1.html#scoped-auth">Stage 1</a>.</p>
+
+<h2 id="health">Step 5 — Health checks</h2>
+<p><code>metabrain owner health</code> for operational health, <code>metabrain owner audit</code> for the audit log of mutating operations, <code>metabrain owner index-status</code> for search-index freshness (stale: <code>owner index-rebuild</code>). The full runbook is <a href="repo:docs/OPERATIONS.md">docs/OPERATIONS.md</a>.</p>
+
+<h2 id="uninstall">Uninstalling</h2>
+<p>Stop the service, delete the install folder; the data folder (encrypted vault) is kept separately — deleting the vault is a different act from removing the software, never mixed. Vault format upgrades follow <a href="stage-5.html#schema-upgrade">Stage 5, section 5</a> (<code>owner upgrade</code>, roll back with <code>owner rollback</code>).</p>

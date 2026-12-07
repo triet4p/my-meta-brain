@@ -1,0 +1,25 @@
+<h1>Skills for projects: carry the workflows elsewhere</h1>
+<p class="lede">Each skill distills one business workflow into an ordered, agent-readable command sequence with refusal handling. Skills are self-contained folders — install one with the CLI, or copy it by hand, and it works wherever the Meta Brain CLI is installed.</p>
+
+<h2 id="catalog">The five skills</h2>
+<div class="table"><table>
+<thead><tr><th>Skill</th><th>It teaches an agent to</th><th>Source flow</th></tr></thead>
+<tbody>
+<tr><td><a href="repo:skills/metabrain-capture/SKILL.md"><code>metabrain-capture</code></a></td><td>Enroll sources cleanly: preview → sign → fingerprint → consent → refresh</td><td><a href="stage-3.html">Stage 3</a></td></tr>
+<tr><td><a href="repo:skills/metabrain-review/SKILL.md"><code>metabrain-review</code></a></td><td>Review proposals and suggestions without laundering authorship</td><td><a href="stage-2.html">Stage 2</a></td></tr>
+<tr><td><a href="repo:skills/metabrain-share/SKILL.md"><code>metabrain-share</code></a></td><td>Share with agents under an explicit frozen scope</td><td><a href="stage-1.html">Stage 1</a></td></tr>
+<tr><td><a href="repo:skills/metabrain-recall/SKILL.md"><code>metabrain-recall</code></a></td><td>Recall honestly: literal-first search, pins, verbatim packs</td><td><a href="stage-4.html">Stage 4</a></td></tr>
+<tr><td><a href="repo:skills/metabrain-maintain/SKILL.md"><code>metabrain-maintain</code></a></td><td>Sealed backups, true deletion, lossless upgrades</td><td><a href="stage-5.html">Stage 5</a></td></tr>
+</tbody>
+</table></div>
+
+<h2 id="install-cli">Install via CLI</h2>
+<p>From any machine with the Meta Brain CLI — no vault or service needed:</p>
+<p><code>metabrain skills install --source github:triet4p/my-meta-brain --skill metabrain-capture --into &lt;project-skills-dir&gt;</code></p>
+<p>Omit <code>@&lt;ref&gt;</code> to take <code>main</code>; pass <code>--overwrite true</code> to replace an existing install. The download must be a UTF-8 <code>SKILL.md</code> whose frontmatter names the requested skill, otherwise nothing is written.</p>
+
+<h2 id="install-manual">Install by hand</h2>
+<p>Copy one skill folder, preserving its name, into the target project's skills directory. No build step, no network call. Each <code>SKILL.md</code> carries its own trigger description, ordered workflow, refusal table and reference links.</p>
+
+<h2 id="why-split">Why five skills, not one</h2>
+<p>Each skill matches one vault boundary and one failure mode: smuggled intake (capture), laundered authorship (review), over-shared scope (share), dishonest recall (recall), lost vault (maintain). An agent loads only the workflow it is doing — smaller context, fewer wrong commands, and a refusal in one skill never needs knowledge of another.</p>

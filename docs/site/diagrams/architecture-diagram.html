@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meta Brain — UML Component &amp; Runtime Architecture</title>
+  <style>
+    :root {
+      --bg: #f6f8fa; --surface: #ffffff; --surface-alt: #f0f4f8; --border: #d0d7de;
+      --text: #1f2328; --muted: #59636e; --primary: #0f766e; --primary-soft: #e6f4f1;
+      --shadow: 0 6px 24px rgba(15, 23, 42, 0.08);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "Segoe UI", system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
+    header { background: var(--surface); border-bottom: 1px solid var(--border); padding: 14px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; position: sticky; top: 0; z-index: 20; }
+    .brand h1 { margin: 0; font-size: 18px; display: flex; align-items: center; gap: 10px; }
+    .badge { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: var(--primary-soft); color: var(--primary); }
+    .brand p { margin: 2px 0 0; font-size: 12.5px; color: var(--muted); }
+    nav.top-links { display: flex; flex-wrap: wrap; gap: 8px; }
+    .nav-btn { text-decoration: none; font-size: 12.5px; font-weight: 600; padding: 6px 11px; border-radius: 8px; border: 1px solid var(--border); color: var(--text); background: var(--surface); }
+    .nav-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    main { max-width: 1480px; margin: 0 auto; padding: 20px 24px; display: grid; grid-template-columns: minmax(0, 1fr) 350px; gap: 20px; align-items: start; }
+    @media (max-width: 1120px) { main { grid-template-columns: 1fr; } }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; box-shadow: var(--shadow); overflow: hidden; }
+    .toolbar { padding: 10px 16px; border-bottom: 1px solid var(--border); background: var(--surface-alt); font-size: 12px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; }
+    .svg-wrap { padding: 14px; overflow-x: auto; }
+    svg { width: 100%; height: auto; min-width: 820px; display: block; }
+    .comp-node { cursor: pointer; }
+    .comp-node.selected > rect { stroke-width: 2.8px; filter: drop-shadow(0 3px 8px rgba(15, 118, 110, 0.22)); }
+    .inspector { padding: 18px; }
+    .inspector h2 { margin: 0 0 8px; font-size: 16px; }
+    .pill { display: inline-block; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: var(--surface-alt); border: 1px solid var(--border); color: var(--muted); margin-bottom: 10px; }
+    .inspector p { margin: 0 0 12px; font-size: 13.5px; color: var(--muted); }
+    .inspector h3 { margin: 14px 0 6px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+    .inspector code { font-family: ui-monospace, Consolas, monospace; font-size: 12px; background: var(--surface-alt); padding: 1px 5px; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <h1>Meta Brain · UML Component Diagram <span class="badge">Static 2 · Runtime Boundaries</span></h1>
+      <p>Windows processes, named pipes, loopback DocumentBridge, encrypted stores, and frozen legacy callouts</p>
+    </div>
+    <nav class="top-links">
+      <a class="nav-btn" href="use-case-diagram.html">1. Use Case</a>
+      <a class="nav-btn active" href="architecture-diagram.html">2. Architecture</a>
+      <a class="nav-btn" href="trust-boundary-diagram.html">3. Trust Boundary</a>
+      <a class="nav-btn" href="core-sequence-diagram.html">4. Core Sequence (Stage 1)</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="card">
+      <div class="toolbar">
+        <span><strong>Target Runtime:</strong> .NET 10 on Windows (Named Pipes + DPAPI + AES-256-GCM)</span>
+        <span>Click any component box to inspect source entrypoints &amp; write ownership</span>
+      </div>
+      <div class="svg-wrap">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 730">
+          <defs>
+            <g id="uml-comp-icon">
+              <rect x="0" y="0" width="18" height="22" rx="2" fill="#ffffff" stroke="#475569" stroke-width="1.3"/>
+              <rect x="-5" y="4" width="10" height="5" rx="1" fill="#ffffff" stroke="#475569" stroke-width="1.3"/>
+              <rect x="-5" y="13" width="10" height="5" rx="1" fill="#ffffff" stroke="#475569" stroke-width="1.3"/>
+            </g>
+            <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+              <path d="M 0 1 L 9 5 L 0 9 z" fill="#475569"/>
+            </marker>
+          </defs>
+
+          <!-- Host Environment -->
+          <rect x="16" y="16" width="1048" height="698" rx="14" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+          <text x="34" y="42" font-size="14" font-weight="700" fill="#0f172a">&lt;&lt;Windows User Session&gt;&gt; Active Meta Brain 2.0.0 Runtime</text>
+
+          <!-- Entrypoints Row -->
+          <g class="comp-node selected" data-comp="cli" transform="translate(44, 68)">
+            <rect width="300" height="92" rx="10" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.8"/>
+            <use href="#uml-comp-icon" x="264" y="12"/>
+            <text x="16" y="28" font-size="11" font-weight="700" fill="#1d4ed8">&lt;&lt;process&gt;&gt; Owner CLI</text>
+            <text x="16" y="50" font-size="14.5" font-weight="700" fill="#0f172a">MetaBrain.Cli.exe / metabrain</text>
+            <text x="16" y="72" font-size="12" fill="#475569">OwnerControlCli + InstanceLifecycleCli</text>
+          </g>
+
+          <g class="comp-node" data-comp="docbridge" transform="translate(382, 68)">
+            <rect width="300" height="92" rx="10" fill="#fff7ed" stroke="#c2410c" stroke-width="1.8"/>
+            <use href="#uml-comp-icon" x="264" y="12"/>
+            <text x="16" y="28" font-size="11" font-weight="700" fill="#c2410c">&lt;&lt;loopback HTTP/1.1&gt;&gt; 127.0.0.1:0</text>
+            <text x="16" y="50" font-size="14.5" font-weight="700" fill="#0f172a">DocumentBridgeServer</text>
+            <text x="16" y="72" font-size="12" fill="#475569">1 bound doc/tab · ephemeral token · no CSP egress</text>
+          </g>
+
+          <g class="comp-node" data-comp="mcp" transform="translate(720, 68)">
+            <rect width="316" height="92" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="1.8"/>
+            <use href="#uml-comp-icon" x="280" y="12"/>
+            <text x="16" y="28" font-size="11" font-weight="700" fill="#b45309">&lt;&lt;process&gt;&gt; stdio JSON-RPC 2.0</text>
+            <text x="16" y="50" font-size="14.5" font-weight="700" fill="#0f172a">MetaBrain.Mcp.exe</text>
+            <text x="16" y="72" font-size="12" fill="#475569">McpAgentBridge → agent named pipe only</text>
+          </g>
+
+          <!-- Shared Host Process -->
+          <rect x="44" y="218" width="992" height="192" rx="12" fill="#f0fdf4" stroke="#0f766e" stroke-width="2" stroke-dasharray="6 3"/>
+          <text x="62" y="242" font-size="12" font-weight="700" fill="#0f766e">&lt;&lt;shared background host process&gt;&gt; service/MetaBrain.Connections.exe (Single Writer Authority)</text>
+
+          <g class="comp-node" data-comp="pipes" transform="translate(64, 258)">
+            <rect width="290" height="132" rx="10" fill="#e6f4f1" stroke="#0f766e" stroke-width="1.8"/>
+            <use href="#uml-comp-icon" x="254" y="12"/>
+            <text x="14" y="28" font-size="11" font-weight="700" fill="#0f766e">&lt;&lt;IPC + Workers&gt;&gt;</text>
+            <text x="14" y="50" font-size="14" font-weight="700" fill="#0f172a">NamedPipeService &amp; Loops</text>
+            <text x="14" y="72" font-size="11.5" fill="#334155">ControlPipe (Owner) · AgentPipe (Agent)</text>
+            <text x="14" y="92" font-size="11.5" fill="#334155">SID check via WindowsClientIdentity</text>
+            <text x="14" y="112" font-size="11.5" fill="#475569">+ Refresh / Schedule / Index workers</text>
+          </g>
+
+          <g class="comp-node" data-comp="app" transform="translate(384, 258)">
+            <rect width="310" height="132" rx="10" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.8"/>
+            <use href="#uml-comp-icon" x="274" y="12"/>
+            <text x="14" y="28" font-size="11" font-weight="700" fill="#1d4ed8">&lt;&lt;in-process layer&gt;&gt; net10.0</text>
+            <text x="14" y="50" font-size="14" font-weight="700" fill="#0f172a">MetaBrain.Application</text>
+            <text x="14" y="72" font-size="11.5" fill="#334155">ServiceRequestHandler (Command Dispatch)</text>
+            <text x="14" y="92" font-size="11.5" fill="#334155">Channel &amp; Scope Policy Enforcement</text>
+            <text x="14" y="112" font-size="11.5" fill="#475569">Memory, Proposal, Relation, HybridSearch</text>
+          </g>
+
+          <g class="comp-node" data-comp="core" transform="translate(724, 258)">
+            <rect width="292" height="132" rx="10" fill="#f5f3ff" stroke="#6d28d9" stroke-width="1.8"/>
+            <use href="#uml-comp-icon" x="256" y="12"/>
+            <text x="14" y="28" font-size="11" font-weight="700" fill="#6d28d9">&lt;&lt;domain &amp; security&gt;&gt; net10.0</text>
+            <text x="14" y="50" font-size="14" font-weight="700" fill="#0f172a">MetaBrain.Core</text>
+            <text x="14" y="72" font-size="11.5" fill="#334155">Pure Domain Models &amp; Normalizers</text>
+            <text x="14" y="92" font-size="11.5" fill="#334155">GrantPolicy, AgentSessionAuthority</text>
+            <text x="14" y="112" font-size="11.5" fill="#475569">Zero IO / Zero Pipe / Zero Crypto keys</text>
+          </g>
+
+          <!-- Datastores Row -->
+          <g class="comp-node" data-comp="store-vault" transform="translate(44, 456)">
+            <rect width="310" height="114" rx="10" fill="#ffffff" stroke="#0f766e" stroke-width="1.8"/>
+            <use href="#uml-comp-icon" x="274" y="12"/>
+            <text x="14" y="28" font-size="11" font-weight="700" fill="#0f766e">&lt;&lt;encrypted truth&gt;&gt; vault/</text>
+            <text x="14" y="50" font-size="14" font-weight="700" fill="#0f172a">EncryptedVaultStore &amp; Workspace</text>
+            <text x="14" y="72" font-size="11.5" fill="#334155">AES-256-GCM + PBKDF2 (600k)</text>
+            <text x="14" y="92" font-size="11.5" fill="#475569">Manifest, Resources, Grants, WorkspaceTree</text>
+          </g>
+
+          <g class="comp-node" data-comp="store-index" transform="translate(384, 456)">
+            <rect width="310" height="114" rx="10" fill="#ffffff" stroke="#6d28d9" stroke-width="1.8"/>
+            <use href="#uml-comp-icon" x="274" y="12"/>
+            <text x="14" y="28" font-size="11" font-weight="700" fill="#6d28d9">&lt;&lt;rebuildable AEAD&gt;&gt; private-index/</text>
+            <text x="14" y="50" font-size="14" font-weight="700" fill="#0f172a">Private &amp; Passage Indices</text>
+            <text x="14" y="72" font-size="11.5" fill="#334155">index.v1.bin + encrypted spill/staging</text>
+            <text x="14" y="92" font-size="11.5" fill="#475569">EncryptedWorkspacePassageIndex (E5 vecs)</text>
+          </g>
+
+          <g class="comp-node" data-comp="store-public" transform="translate(724, 456)">
+            <rect width="312" height="114" rx="10" fill="#ffffff" stroke="#334155" stroke-width="1.8"/>
+            <use href="#uml-comp-icon" x="276" y="12"/>
+            <text x="14" y="28" font-size="11" font-weight="700" fill="#334155">&lt;&lt;metadata &amp; DPAPI&gt;&gt; DataRoot</text>
+            <text x="14" y="50" font-size="14" font-weight="700" fill="#0f172a">Catalog, Handoff &amp; Runtime</text>
+            <text x="14" y="72" font-size="11.5" fill="#334155">published-catalog.json · service-settings.json</text>
+            <text x="14" y="92" font-size="11.5" fill="#475569">DPAPI token/session files · service.pid</text>
+          </g>
+
+          <!-- Trap / Placeholder Callout -->
+          <g class="comp-node" data-comp="traps" transform="translate(44, 598)">
+            <rect width="992" height="92" rx="8" fill="#fff1f2" stroke="#be123c" stroke-dasharray="6 4" stroke-width="1.6"/>
+            <text x="18" y="28" font-size="12.5" font-weight="700" fill="#be123c">Phase 0 Traps &amp; Non-Active Paths (Do Not Trace as Live 2.0.0 Runtime)</text>
+            <text x="18" y="50" font-size="12" fill="#881337">1. src/MetaBrain.OwnerUi (41 files) &amp; src/MetaBrain.OwnerUi.Setup (18 files): Frozen 1.1.0 WPF legacy source (superseded by CR03/D089).</text>
+            <text x="18" y="72" font-size="12" fill="#881337">2. website/ + scripts/site/: Public product landing page builder (dist/site/) — separate from learning docs in docs/learn/ and docs/site/.</text>
+          </g>
+
+          <!-- Arrows -->
+          <line x1="194" y1="160" x2="194" y2="258" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#arrow)"/>
+          <text x="204" y="202" font-size="11" fill="#1d4ed8">ControlPipe (JSON)</text>
+
+          <line x1="532" y1="160" x2="290" y2="258" stroke="#c2410c" stroke-width="1.6" marker-end="url(#arrow)"/>
+          <text x="435" y="198" font-size="11" fill="#c2410c">Bound Doc Gateway</text>
+
+          <line x1="878" y1="160" x2="340" y2="258" stroke="#b45309" stroke-width="1.8" marker-end="url(#arrow)"/>
+          <text x="690" y="198" font-size="11" fill="#b45309">AgentPipe (JSON)</text>
+
+          <line x1="354" y1="324" x2="384" y2="324" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+          <line x1="694" y1="324" x2="724" y2="324" stroke="#6d28d9" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+          <line x1="200" y1="390" x2="200" y2="456" stroke="#0f766e" stroke-width="1.8" marker-end="url(#arrow)"/>
+          <line x1="250" y1="390" x2="490" y2="456" stroke="#6d28d9" stroke-width="1.8" marker-end="url(#arrow)"/>
+          <line x1="300" y1="390" x2="790" y2="456" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+        </svg>
+      </div>
+    </section>
+
+    <aside class="card inspector">
+      <span class="pill" id="comp-badge">Entrypoint</span>
+      <h2 id="comp-title">MetaBrain.Cli.exe</h2>
+      <p id="comp-desc">Click any component box to inspect its real code location and write boundaries.</p>
+      <h3>Source Entrypoints</h3>
+      <p><code id="comp-path">src/MetaBrain.Cli/Program.cs</code></p>
+      <h3>Write Ownership &amp; Constraints</h3>
+      <p id="comp-owner"></p>
+    </aside>
+  </main>
+
+  <script>
+    const COMP_DATA = {
+      cli: {
+        badge: "Presentation · Owner Process",
+        title: "MetaBrain.Cli.exe / metabrain.exe",
+        desc: "Packaged owner CLI. Uses InstanceLifecycle to start or attach to the shared host, then sends JSON commands over the Owner Named Pipe via OwnerChannelClient.",
+        path: "src/MetaBrain.Cli/Program.cs · src/MetaBrain.Connections/ProductHost.cs",
+        owner: "Never opens vault files or holds vault keys; delegates all mutations and previews to the shared host."
+      },
+      docbridge: {
+        badge: "Loopback Bridge · Browser Preview",
+        title: "DocumentBridgeServer (127.0.0.1)",
+        desc: "Foreground HTTP/1.1 responder started by CLI 'open' command on an ephemeral port. Serves one bound document revision to one browser tab.",
+        path: "src/MetaBrain.Connections/DocumentBridge/DocumentBridgeServer.cs",
+        owner: "Strict CSP (no remote assets/cookies/CORS), per-tab capability token, revision-gated saves through IDocumentOwnerGateway only."
+      },
+      mcp: {
+        badge: "Agent Bridge · stdio JSON-RPC",
+        title: "MetaBrain.Mcp.exe (McpAgentBridge)",
+        desc: "Stdio MCP server for Codex CLI / OMP. Ensures the shared host is running locked, then translates MCP tool calls into AgentPipe requests.",
+        path: "src/MetaBrain.Mcp/Program.cs · src/MetaBrain.Connections/McpAgentBridge.cs",
+        owner: "Vault-blind: communicates exclusively over AgentPipe; reads DPAPI handoff/session files only; stdout reserved for JSON-RPC."
+      },
+      pipes: {
+        badge: "Shared Host · Transport & Workers",
+        title: "NamedPipeService & Background Loops",
+        desc: "Long-lived shared host (service/MetaBrain.Connections.exe). Verifies caller Windows SID on every connection, routes Owner vs Agent pipes, and runs background refresh/schedule/index loops.",
+        path: "src/MetaBrain.Connections/NamedPipeService.cs · WindowsPipeServer.cs",
+        owner: "Holds VaultLifecycle (RAM data key while unlocked) and coordinates single-writer access to EncryptedVaultStore and indices."
+      },
+      app: {
+        badge: "Application Layer · Policy Gate",
+        title: "MetaBrain.Application (ServiceRequestHandler)",
+        desc: "Central operation dispatcher & channel policy gate. Separates PrincipalKind.Owner vs PrincipalKind.Agent and delegates to focused domain services.",
+        path: "src/MetaBrain.Application/ServiceRequestHandler.cs",
+        owner: "Enforces channel allowlists, unlock epoch checks, revision preconditions, and fail-closed ServiceRefusalException codes."
+      },
+      core: {
+        badge: "Domain & Security Core · Pure C#",
+        title: "MetaBrain.Core",
+        desc: "Pure domain models (MemoryItems, Proposals, Relations, Normalizers) and security policy primitives (GrantPolicy, AgentSessionAuthority, Workspace).",
+        path: "src/MetaBrain.Core/Domain/ · src/MetaBrain.Core/Security/",
+        owner: "Zero filesystem IO, zero pipes, zero network calls. Easy to reason about as pure state transitions and invariants."
+      },
+      "store-vault": {
+        badge: "Datastore · Authoritative Truth",
+        title: "EncryptedVaultStore & EncryptedWorkspaceStore",
+        desc: "Stores vault-format.json, encrypted manifest, canonical encrypted resources (mi-*, src-*, prop-*, rel-*, lc-*), scope grants, and workspace tree generations.",
+        path: "src/MetaBrain.Connections/EncryptedVaultStore.cs · EncryptedWorkspaceStore.cs",
+        owner: "Single authoritative truth. AES-256-GCM envelopes with AAD binding resource ID/generation; rollback snapshots preserved on upgrade."
+      },
+      "store-index": {
+        badge: "Datastore · Rebuildable Derivatives",
+        title: "EncryptedPrivateIndexStore & Passage Index",
+        desc: "AEAD-encrypted inverted posting index (index.v1.bin) plus encrypted spill/staging and workspace E5 embedding passage index.",
+        path: "src/MetaBrain.Connections/EncryptedPrivateIndexStore.cs · EncryptedWorkspacePassageIndex.cs",
+        owner: "Strictly disposable derivative; if stale against canonical digest, searches fail closed with search_index_stale until rebuilt."
+      },
+      "store-public": {
+        badge: "Datastore · Non-Private & DPAPI",
+        title: "Catalog, Settings, DPAPI Handoff & Runtime",
+        desc: "Non-sensitive published-catalog.json, service-settings.json (owner SID + pipe names), runtime/service.pid, SafeOperationalLog, and DPAPI-protected token/session files.",
+        path: "src/MetaBrain.Connections/FileCatalogProjectionStore.cs · OwnerTokenHandoff.cs · AgentSessionFile.cs",
+        owner: "Contains zero private bodies or vault keys. Token handoff & agent sessions are encrypted with Windows DPAPI (CurrentUser)."
+      },
+      traps: {
+        badge: "Phase 0 Audit · Legacy & Decoys",
+        title: "Frozen Legacy UI & Separate Landing Page",
+        desc: "MetaBrain.OwnerUi and MetaBrain.OwnerUi.Setup are frozen 1.1.0 WPF sources kept for transition proof. website/ is the public landing page, distinct from docs/learn/ and docs/site/.",
+        path: "src/MetaBrain.OwnerUi/ · website/ · scripts/site/",
+        owner: "Skipped in our 2.0.0 runtime trace per CR03/D089; MetaBrain.Installer is skimmed only at Stage 5."
+      }
+    };
+
+    const nodes = document.querySelectorAll('.comp-node');
+    function selectComp(id) {
+      nodes.forEach(n => n.classList.toggle('selected', n.dataset.comp === id));
+      const d = COMP_DATA[id];
+      if (!d) return;
+      document.getElementById('comp-badge').textContent = d.badge;
+      document.getElementById('comp-title').textContent = d.title;
+      document.getElementById('comp-desc').textContent = d.desc;
+      document.getElementById('comp-path').textContent = d.path;
+      document.getElementById('comp-owner').textContent = d.owner;
+    }
+    nodes.forEach(n => n.addEventListener('click', () => selectComp(n.dataset.comp)));
+    selectComp('cli');
+  </script>
+</body>
+</html>

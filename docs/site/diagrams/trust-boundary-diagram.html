@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meta Brain — Trust Boundaries &amp; Key Custody</title>
+  <style>
+    :root {
+      --bg: #f6f8fa; --surface: #ffffff; --surface-alt: #f0f4f8; --border: #d0d7de;
+      --text: #1f2328; --muted: #59636e; --primary: #0f766e; --primary-soft: #e6f4f1;
+      --shadow: 0 6px 24px rgba(15, 23, 42, 0.08);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "Segoe UI", system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
+    header { background: var(--surface); border-bottom: 1px solid var(--border); padding: 14px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; position: sticky; top: 0; z-index: 20; }
+    .brand h1 { margin: 0; font-size: 18px; display: flex; align-items: center; gap: 10px; }
+    .badge { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: var(--primary-soft); color: var(--primary); }
+    .brand p { margin: 2px 0 0; font-size: 12.5px; color: var(--muted); }
+    nav.top-links { display: flex; flex-wrap: wrap; gap: 8px; }
+    .nav-btn { text-decoration: none; font-size: 12.5px; font-weight: 600; padding: 6px 11px; border-radius: 8px; border: 1px solid var(--border); color: var(--text); background: var(--surface); }
+    .nav-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .grid { max-width: 1440px; margin: 0 auto; padding: 20px 24px; display: grid; grid-template-columns: 1fr; gap: 20px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; box-shadow: var(--shadow); overflow: hidden; }
+    .toolbar { padding: 10px 16px; border-bottom: 1px solid var(--border); background: var(--surface-alt); font-size: 12.5px; font-weight: 600; color: var(--text); }
+    .svg-wrap { padding: 14px; overflow-x: auto; }
+    svg { width: 100%; height: auto; min-width: 800px; display: block; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <h1>Meta Brain · Identity &amp; Data Trust Boundary <span class="badge">CR01 / D016 Security Model</span></h1>
+      <p>Channel isolation, Windows SID verification, DPAPI handoff, and unlock-epoch key custody</p>
+    </div>
+    <nav class="top-links">
+      <a class="nav-btn" href="use-case-diagram.html">1. Use Case</a>
+      <a class="nav-btn" href="architecture-diagram.html">2. Architecture</a>
+      <a class="nav-btn active" href="trust-boundary-diagram.html">3. Trust Boundary</a>
+      <a class="nav-btn" href="core-sequence-diagram.html">4. Core Sequence (Stage 1)</a>
+    </nav>
+  </header>
+
+  <main class="grid">
+    <!-- Panel 1: Channel & Principal Isolation -->
+    <section class="card">
+      <div class="toolbar">Part 1 · Caller Channels, Pipe Isolation &amp; Host Authority Gate</div>
+      <div class="svg-wrap">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 350">
+          <defs>
+            <marker id="tb-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+              <path d="M 0 1 L 9 5 L 0 9 z" fill="#334155"/>
+            </marker>
+          </defs>
+
+          <!-- Untrusted / External Callers -->
+          <rect x="20" y="20" width="250" height="310" rx="10" fill="#fff1f2" stroke="#be123c" stroke-width="1.6"/>
+          <text x="145" y="48" text-anchor="middle" font-size="13.5" font-weight="700" fill="#be123c">Callers (Separate Surfaces)</text>
+
+          <rect x="38" y="68" width="214" height="70" rx="8" fill="#ffffff" stroke="#1d4ed8"/>
+          <text x="145" y="90" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Owner CLI / Console</text>
+          <text x="145" y="110" text-anchor="middle" font-size="11" fill="#475569">Passphrase / Recovery / Preview</text>
+          <text x="145" y="126" text-anchor="middle" font-size="11" fill="#1d4ed8">Connects to ControlPipe</text>
+
+          <rect x="38" y="156" width="214" height="72" rx="8" fill="#ffffff" stroke="#c2410c"/>
+          <text x="145" y="178" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Browser Tab (DocumentBridge)</text>
+          <text x="145" y="198" text-anchor="middle" font-size="11" fill="#475569">Ephemeral 127.0.0.1 token</text>
+          <text x="145" y="214" text-anchor="middle" font-size="11" fill="#c2410c">Bound to 1 doc + 1 revision only</text>
+
+          <rect x="38" y="246" width="214" height="68" rx="8" fill="#ffffff" stroke="#b45309"/>
+          <text x="145" y="268" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">AI Agent (Codex / OMP)</text>
+          <text x="145" y="288" text-anchor="middle" font-size="11" fill="#475569">MCP stdio → McpAgentBridge</text>
+          <text x="145" y="304" text-anchor="middle" font-size="11" fill="#b45309">Connects to AgentPipe only</text>
+
+          <!-- Host Gate -->
+          <rect x="316" y="20" width="724" height="310" rx="10" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.8"/>
+          <text x="678" y="48" text-anchor="middle" font-size="14" font-weight="700" fill="#0f766e">Shared Host Authority Gate (NamedPipeService + ServiceRequestHandler)</text>
+
+          <rect x="342" y="72" width="320" height="106" rx="8" fill="#ffffff" stroke="#0f766e"/>
+          <text x="358" y="96" font-size="13" font-weight="700" fill="#0f172a">1. OS Transport Identity Gate</text>
+          <text x="358" y="118" font-size="11.5" fill="#334155">• Separate OS Named Pipes (Control vs Agent)</text>
+          <text x="358" y="138" font-size="11.5" fill="#334155">• WindowsClientIdentityReader checks caller SID</text>
+          <text x="358" y="158" font-size="11.5" fill="#0f766e">• Pipe choice fixes PrincipalKind (cannot spoof)</text>
+
+          <rect x="342" y="198" width="320" height="112" rx="8" fill="#ffffff" stroke="#b45309"/>
+          <text x="358" y="222" font-size="13" font-weight="700" fill="#0f172a">2. Agent Session &amp; Epoch Gate</text>
+          <text x="358" y="244" font-size="11.5" fill="#334155">• Redeem single-use 256-bit bearer token</text>
+          <text x="358" y="264" font-size="11.5" fill="#334155">• Binds session to VaultEpoch + PolicyGeneration</text>
+          <text x="358" y="284" font-size="11.5" fill="#b45309">• Authorize → Decrypt → Reauthorize before return</text>
+
+          <rect x="698" y="98" width="316" height="186" rx="8" fill="#ffffff" stroke="#334155"/>
+          <text x="856" y="126" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Fail-Closed Execution Rules</text>
+          <text x="716" y="154" font-size="11.5" fill="#334155">• Startup state: Locked (zero private reads)</text>
+          <text x="716" y="178" font-size="11.5" fill="#334155">• Lock drains work &amp; wipes keys in RAM</text>
+          <text x="716" y="202" font-size="11.5" fill="#334155">• Lock bumps epoch → all tokens/sessions die</text>
+          <text x="716" y="226" font-size="11.5" fill="#334155">• Agent cannot unlock, approve, or read owner APIs</text>
+          <text x="716" y="250" font-size="11.5" fill="#334155">• Cross-zone endpoints hidden on deny</text>
+
+          <line x1="252" y1="104" x2="342" y2="104" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#tb-arrow)"/>
+          <line x1="252" y1="192" x2="342" y2="144" stroke="#c2410c" stroke-width="1.6" marker-end="url(#tb-arrow)"/>
+          <line x1="252" y1="280" x2="342" y2="256" stroke="#b45309" stroke-width="1.8" marker-end="url(#tb-arrow)"/>
+          <line x1="662" y1="125" x2="698" y2="165" stroke="#0f766e" stroke-width="1.8" marker-end="url(#tb-arrow)"/>
+          <line x1="662" y1="254" x2="698" y2="215" stroke="#b45309" stroke-width="1.8" marker-end="url(#tb-arrow)"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- Panel 2: Key & Data Custody -->
+    <section class="card">
+      <div class="toolbar">Part 2 · Data Classification: Host-Only Secrets vs Owner-Unlocked vs Agent-Allowed</div>
+      <div class="svg-wrap">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 280">
+          <rect x="20" y="20" width="320" height="240" rx="10" fill="#fff1f2" stroke="#be123c" stroke-width="1.6"/>
+          <text x="38" y="48" font-size="13.5" font-weight="700" fill="#be123c">Never Leave Host / Vault Memory</text>
+          <text x="38" y="80" font-size="12" fill="#1f2328">• Vault DataKey &amp; derived index AEAD keys</text>
+          <text x="38" y="106" font-size="12" fill="#1f2328">• Raw passphrase &amp; recovery code (one-time)</text>
+          <text x="38" y="132" font-size="12" fill="#1f2328">• Unapproved private records, indices &amp; drafts</text>
+          <text x="38" y="158" font-size="12" fill="#1f2328">• Raw source paths / locators &amp; transcripts</text>
+          <text x="38" y="184" font-size="12" fill="#1f2328">• Provider API keys (no plaintext in logs/MCP)</text>
+
+          <rect x="370" y="20" width="320" height="240" rx="10" fill="#e6f4f1" stroke="#0f766e" stroke-width="1.6"/>
+          <text x="388" y="48" font-size="13.5" font-weight="700" fill="#0f766e">Allowed to Agent (Scoped Session)</text>
+          <text x="388" y="80" font-size="12" fill="#1f2328">• Published catalog IDs, labels, descriptions</text>
+          <text x="388" y="106" font-size="12" fill="#1f2328">• Exact approved resource revisions (in-memory)</text>
+          <text x="388" y="132" font-size="12" fill="#1f2328">• Scoped lexical hits &amp; bounded briefs</text>
+          <text x="388" y="158" font-size="12" fill="#1f2328">• Relations where both pinned endpoints are readable</text>
+          <text x="388" y="184" font-size="12" fill="#1f2328">• Non-disclosing refusal codes (no ID leaks)</text>
+
+          <rect x="720" y="20" width="320" height="240" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="1.6"/>
+          <text x="738" y="48" font-size="13.5" font-weight="700" fill="#b45309">Controlled Handoff &amp; Exceptions</text>
+          <text x="738" y="80" font-size="12" fill="#1f2328">1. DPAPI token handoff &amp; session files on disk</text>
+          <text x="738" y="104" font-size="11.5" fill="#475569">   (Agent passes file path only, never bearer)</text>
+          <text x="738" y="132" font-size="12" fill="#1f2328">2. Attached TTY request-preview in CLI</text>
+          <text x="738" y="156" font-size="11.5" fill="#475569">   (Redirected stdout fails closed)</text>
+          <text x="738" y="184" font-size="12" fill="#1f2328">3. Explicit owner plaintext export (scoped)</text>
+        </svg>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

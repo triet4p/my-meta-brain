@@ -1,0 +1,27 @@
+<h1>Stage 4: encrypted search that reports honestly</h1>
+<p class="lede">Literal plus semantic search over encrypted stores: a rebuildable encrypted index, bounded RAM, per-record seals, literal-before-semantic ranking, scoped recall gates, and context packs that read exactly what you pinned.</p>
+
+<div class="story-box">
+<p><strong>Connecting from Stage 3:</strong> the vault now holds sources, desk files and labels. Finding anything in seconds — without leaking scope, without trusting a stale map, without letting a near-match outrank your exact words — is this stage.</p>
+</div>
+
+<h2 id="derivative">The index is a derivative, never a second truth</h2>
+<p>Canonical records are the only truth; the index is rebuilt from them at will. File, staging file and torn writes are all ciphertext or nothing — no plaintext, temp, journal or WAL on disk. The key is borrowed per unlock and forgotten at lock. Each generation carries the fingerprint of the canonical set it was built from; a newer build's index is refused, not guessed; there are no per-row updates — one added record still rebuilds the whole generation.</p>
+
+<h2 id="bounded">Fits in RAM by construction</h2>
+<p>The resident directory has a byte budget (over budget refuses to load); the decrypted-record cache is capped (16MB, least-recently-evicted); postings are never fully resident — only the queried terms' lists are read, candidates streamed in bounded batches. The approved scope is enforced inside the engine: out-of-scope records never leave it, and the stream visits every in-scope candidate without dropping terms.</p>
+
+<h2 id="sealed">Every record sealed with its own biography</h2>
+<p>Each index record is AEAD-sealed with associated data binding file id + record kind + offset + length: copying a record across files or over another offset fails the tag. The whole generation directory is sealed; opening authenticates the generation before any decrypted byte is touched.</p>
+
+<h2 id="stale">Stale is refused, not answered</h2>
+<p>Every status check fingerprints the live canonical set against the held generation; a mismatch marks stale, and search refuses until the owner rebuilds. Unfinished rebuilds are never published. The semantic-passage twin (workspace index) rebuilds incrementally from coalesced mutations with the same honesty.</p>
+
+<h2 id="hybrid">Literal first, semantic second, ties ordinal</h2>
+<p>Literal channels (name, path, heading, content) outrank all semantic neighbours; current revisions outrank retained ones (a retained literal still beats any semantic neighbour); then literal score, semantic similarity, then ordinal path/file/offset/field/chunk — equal evidence always resolves the same way. Cross-channel duplicates merge; semantic neighbours inside a literal hit fold into it. Quoted-phrase queries make the semantic channel abstain; its participation status is always reported. The embedding model is pinned (exact revision, sizes, SHA-256, validated graph); a reparse-point model directory or one wrong byte refuses.</p>
+
+<h2 id="evidence">Two-beat evidence with relation walks</h2>
+<p>Answers combine direct hits (literal tier 0, semantic tier 2) with related records up to 2 hops away (tier 1 in between) — contradictions labelled as counter-evidence. Stale direct hits keep their stale flag with reasons. Recall then passes the owner's gate: pinned/demoted/archived policies, purpose-bound agent scopes with exact-revision pins, snapshot-change aborts mid-search.</p>
+
+<h2 id="packs">Context packs: pinned is read, missing is reported</h2>
+<p>Owner-pinned files and passages are read verbatim at frozen revisions with digest re-verification; mismatches refuse the whole pack. A 64KB budget caps the pack; anything unobtainable becomes a gap notice (citation + reason), never invented text.</p>
