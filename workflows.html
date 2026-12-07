@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Business workflows: one standard sequence per job · Meta Brain</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/reading.css">
+<script src="assets/toc.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar">
+<a class="brand" href="index.html">Meta Brain <span>Docs</span></a>
+<nav aria-label="Primary reading paths"><a href="overview.html">Map</a><a href="stage-1.html">Learning Path</a><a href="install.html" class="path-active">Operations</a><a href="reference.html">Reference</a></nav>
+<a class="search" href="search.html">Search <span>docs</span></a>
+</div></header>
+<div class="layout">
+<details class="mobile-nav"><summary>Menu</summary><nav aria-label="Mobile menu"><section><h2>Install &amp; Use</h2><ul><li><a href="install.html">Installation</a></li><li><a href="workflows.html" aria-current="page">Business Workflows</a></li><li><a href="commands.html">CLI Command Index</a></li><li><a href="skills.html">Skills for Projects</a></li></ul></section></nav></details>
+<nav class="sidebar" aria-label="Sidebar"><section><h2>Install &amp; Use</h2><ul><li><a href="install.html">Installation</a></li><li><a href="workflows.html" aria-current="page">Business Workflows</a></li><li><a href="commands.html">CLI Command Index</a></li><li><a href="skills.html">Skills for Projects</a></li></ul></section></nav>
+<main id="main"><p class="crumb"><a href="install.html">Operations</a> <span aria-hidden="true">/</span> Install &amp; Use</p>
+<h1>Business workflows: one standard sequence per job</h1>
+<p class="lede">Each workflow below is a standardized command sequence: follow the order and you follow vault law (enroll before reading, approve before trusting, back up before true deletion). Convention: <code>&lt;pipe&gt;</code> is the control pipe from <code>lifecycle status</code>; every command has its own <code>--help</code>; full syntax lives in the <a href="commands.html">command index</a>.</p>
+
+<details class="mobile-toc"><summary>On this page</summary><ol><li><a href="#first-note">Job 1 — Record something you know</a></li><li><a href="#ingest-folder">Job 2 — Admit a whole folder of chats/notes</a></li><li><a href="#annotate">Job 3 — Label a passage so you can find it later</a></li><li><a href="#review-proposal">Job 4 — Review an AI proposal</a></li><li><a href="#share-agent">Job 5 — Let an agent read with scope</a></li><li><a href="#keep-healthy">Job 6 — Keep the vault healthy: back up, clean, upgrade</a></li></ol></details><h2 id="first-note">Job 1 — Record something you know</h2>
+<p>You just learned something (“Redis OOMs on cache keys without TTL”) and want the vault to remember it as your words, at the right evidence level.</p>
+<ol>
+<li><code>metabrain owner unlock --control-pipe "&lt;pipe&gt;"</code> — open the vault.</li>
+<li><code>metabrain owner memory-create --control-pipe "&lt;pipe&gt;" --zone "&lt;zone&gt;" --kind Lesson --author User --evidence ExperimentalObservation --title "..." --body "..."</code> — record it: you as author, your experiment as evidence.</li>
+<li>Read back with <code>metabrain owner memory-read --control-pipe "&lt;pipe&gt;" --resource-id "&lt;id&gt;"</code>; revise with <code>memory-revise</code> plus <code>--expected-revision</code> from what you just read.</li>
+<li>Deadlines/reminders: <code>owner lifecycle-create</code>, then <code>owner lifecycle-intention-complete/cancel</code> when done; search priority: <code>owner recall-apply --act pin</code>. Background in <a href="stage-2.html">Stage 2</a>.</li>
+</ol>
+
+<h2 id="ingest-folder">Job 2 — Admit a whole folder of chats/notes</h2>
+<p>You have a folder of logs/chats for the vault to read over time — but only that folder, only the file kinds you name.</p>
+<ol>
+<li><code>metabrain owner source-folder-enroll --control-pipe "&lt;pipe&gt;" ... --root "&lt;folder&gt;" --include "*.md"</code> — the system returns a preview sheet (listing only, no content read).</li>
+<li>Read the preview; if correct, confirm <code>ENROLL</code> with the preview code — one changed file restarts the process.</li>
+<li><code>metabrain owner source-folder-refresh-optin --control-pipe "&lt;pipe&gt;" --folder-id "&lt;id&gt;"</code> — consent to periodic reads (enrolling is not consent).</li>
+<li><code>metabrain owner source-refresh --control-pipe "&lt;pipe&gt;"</code> — read now; or let the 5-second background loop read on its own.</li>
+<li>Watch with <code>owner source-status</code> / <code>owner source-list</code>; pause with <code>owner source-pause</code>, drop with <code>owner source-revoke</code>. Background in <a href="stage-3.html">Stage 3</a>.</li>
+</ol>
+
+<h2 id="annotate">Job 3 — Label a passage so you can find it later</h2>
+<p>A passage in a workspace file matters; you highlight (anchor) it and tag it “Intention / Question / Habit”.</p>
+<ol>
+<li><code>metabrain owner workspace-anchor-create --control-pipe "&lt;pipe&gt;" --file-id "&lt;id&gt;" --expected-content-revision &lt;rev&gt; --offset &lt;from&gt; --length &lt;len&gt;</code> — pin the anchor to the currently live revision.</li>
+<li><code>metabrain owner cognitive-annotation-create --control-pipe "&lt;pipe&gt;" --file-id "&lt;id&gt;" --anchor-id "&lt;anchor&gt;" --facets Intention,...</code> — your label takes effect immediately.</li>
+<li>AI suggestions sit pending: read with <code>owner cognitive-annotation-read</code>, accept with <code>owner cognitive-annotation-accept --expected-revision &lt;rev&gt;</code>, reject with <code>owner cognitive-annotation-reject --reason "..."</code> (rejection requires a reason).</li>
+<li>Fix a label: <code>owner cognitive-annotation-correct</code> (appends a history entry, never rewrites the past).</li>
+</ol>
+
+<h2 id="review-proposal">Job 4 — Review an AI proposal</h2>
+<p>The AI read sources and filed a proposal into the inbox (never writing knowledge directly). You read and decide.</p>
+<ol>
+<li><code>metabrain owner proposal-list --control-pipe "&lt;pipe&gt;"</code> then <code>owner proposal-read --resource-id "&lt;prop-id&gt;" --expected-revision &lt;rev&gt;</code> — read exactly what the AI filed.</li>
+<li>Approve: <code>metabrain owner proposal-publish --control-pipe "&lt;pipe&gt;" --resource-id "&lt;prop-id&gt;" --expected-revision &lt;rev&gt;</code> (you may edit content first; original authorship/evidence stays — AI-written stays AI-written).</li>
+<li>Reject: <code>metabrain owner proposal-reject --reason "..."</code> — the pinned record is untouched.</li>
+<li>Retried/crashed mid-review: repeating the identical call is safe (resume, never duplicate). Background in <a href="stage-2.html">Stage 2</a>.</li>
+</ol>
+
+<h2 id="share-agent">Job 5 — Let an agent read with scope</h2>
+<p>An agent needs knowledge to help you — but only what you approved, at the revision you pinned, expiring on its own.</p>
+<ol>
+<li><code>metabrain owner catalog-publish --control-pipe "&lt;pipe&gt;" ...</code> — publish the public catalog (IDs/labels/descriptions only, no content).</li>
+<li>The agent requests (agent channel). You inspect the real content: <code>metabrain owner request-preview --control-pipe "&lt;pipe&gt;" --request-id "&lt;id&gt;"</code>.</li>
+<li>Approve narrowed: <code>metabrain owner request-approve --control-pipe "&lt;pipe&gt;" --request-id "&lt;id&gt;" ...</code> — fewer resources/operations/shorter expiry than asked, never more.</li>
+<li>The raw token goes to a DPAPI file; the agent redeems once (<code>redeem</code>) for a session. Done: <code>owner revoke-session</code>; locking the vault kills every session. Background in <a href="stage-1.html#scoped-auth">Stage 1</a>.</li>
+</ol>
+
+<h2 id="keep-healthy">Job 6 — Keep the vault healthy: back up, clean, upgrade</h2>
+<p>Golden rule: <strong>back up first, truly delete later; preview before doing</strong>.</p>
+<ol>
+<li>Back up: <code>metabrain owner backup --control-pipe "&lt;pipe&gt;" ...</code> — the backup file opens with your own passphrase/recovery code. Restore: <code>owner restore</code> (live authority does not carry over).</li>
+<li>Slow/stale search: <code>owner index-status</code>, then <code>owner index-rebuild</code>; workspace: <code>owner workspace-index-status/rebuild</code>.</li>
+<li>True delete: <code>owner purge-preview</code> to see what goes → <code>owner purge-confirm</code> → the ID enters the purge ledger forever, never re-enrollable.</li>
+<li>Format upgrade: <code>owner upgrade</code> (encrypted rollback point first), <code>owner rollback</code> on trouble. Carry the vault away: <code>owner export</code>. Background in <a href="stage-5.html">Stage 5</a>.</li>
+</ol>
+
+<footer><a href="https://github.com/triet4p/my-meta-brain/issues">Docs feedback</a><span>Meta Brain v2.0.1</span></footer>
+</main>
+<aside class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#first-note">Job 1 — Record something you know</a></li><li><a href="#ingest-folder">Job 2 — Admit a whole folder of chats/notes</a></li><li><a href="#annotate">Job 3 — Label a passage so you can find it later</a></li><li><a href="#review-proposal">Job 4 — Review an AI proposal</a></li><li><a href="#share-agent">Job 5 — Let an agent read with scope</a></li><li><a href="#keep-healthy">Job 6 — Keep the vault healthy: back up, clean, upgrade</a></li></ol></aside>
+</div>
+</body>
+</html>

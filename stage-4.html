@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stage 4: encrypted search that reports honestly · Meta Brain</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/reading.css">
+<script src="assets/toc.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar">
+<a class="brand" href="index.html">Meta Brain <span>Docs</span></a>
+<nav aria-label="Primary reading paths"><a href="overview.html">Map</a><a href="stage-1.html" class="path-active">Learning Path</a><a href="install.html">Operations</a><a href="reference.html">Reference</a></nav>
+<a class="search" href="search.html">Search <span>docs</span></a>
+</div></header>
+<div class="layout">
+<details class="mobile-nav"><summary>Menu</summary><nav aria-label="Mobile menu"><section><h2>Vertical slices</h2><ul><li><a href="stage-1.html">Stage 1 · Vault, IPC &amp; Scoped Auth</a></li><li><a href="stage-2.html">Stage 2 · Epistemic Core &amp; Relations</a></li><li><a href="stage-3.html">Stage 3 · Ingestion &amp; Workspace</a></li><li><a href="stage-4.html" aria-current="page">Stage 4 · Encrypted Search &amp; Recall</a></li><li><a href="stage-5.html">Stage 5 · Operations &amp; Maintenance</a></li></ul></section></nav></details>
+<nav class="sidebar" aria-label="Sidebar"><section><h2>Vertical slices</h2><ul><li><a href="stage-1.html">Stage 1 · Vault, IPC &amp; Scoped Auth</a></li><li><a href="stage-2.html">Stage 2 · Epistemic Core &amp; Relations</a></li><li><a href="stage-3.html">Stage 3 · Ingestion &amp; Workspace</a></li><li><a href="stage-4.html" aria-current="page">Stage 4 · Encrypted Search &amp; Recall</a></li><li><a href="stage-5.html">Stage 5 · Operations &amp; Maintenance</a></li></ul></section></nav>
+<main id="main"><p class="crumb"><a href="stage-1.html">Learning Path</a> <span aria-hidden="true">/</span> Vertical slices</p>
+<h1>Stage 4: encrypted search that reports honestly</h1>
+<p class="lede">Literal plus semantic search over encrypted stores: a rebuildable encrypted index, bounded RAM, per-record seals, literal-before-semantic ranking, scoped recall gates, and context packs that read exactly what you pinned.</p>
+
+<div class="story-box">
+<p><strong>Connecting from Stage 3:</strong> the vault now holds sources, desk files and labels. Finding anything in seconds — without leaking scope, without trusting a stale map, without letting a near-match outrank your exact words — is this stage.</p>
+</div>
+
+<details class="mobile-toc"><summary>On this page</summary><ol><li><a href="#derivative">The index is a derivative, never a second truth</a></li><li><a href="#bounded">Fits in RAM by construction</a></li><li><a href="#sealed">Every record sealed with its own biography</a></li><li><a href="#stale">Stale is refused, not answered</a></li><li><a href="#hybrid">Literal first, semantic second, ties ordinal</a></li><li><a href="#evidence">Two-beat evidence with relation walks</a></li><li><a href="#packs">Context packs: pinned is read, missing is reported</a></li></ol></details><h2 id="derivative">The index is a derivative, never a second truth</h2>
+<p>Canonical records are the only truth; the index is rebuilt from them at will. File, staging file and torn writes are all ciphertext or nothing — no plaintext, temp, journal or WAL on disk. The key is borrowed per unlock and forgotten at lock. Each generation carries the fingerprint of the canonical set it was built from; a newer build's index is refused, not guessed; there are no per-row updates — one added record still rebuilds the whole generation.</p>
+
+<h2 id="bounded">Fits in RAM by construction</h2>
+<p>The resident directory has a byte budget (over budget refuses to load); the decrypted-record cache is capped (16MB, least-recently-evicted); postings are never fully resident — only the queried terms' lists are read, candidates streamed in bounded batches. The approved scope is enforced inside the engine: out-of-scope records never leave it, and the stream visits every in-scope candidate without dropping terms.</p>
+
+<h2 id="sealed">Every record sealed with its own biography</h2>
+<p>Each index record is AEAD-sealed with associated data binding file id + record kind + offset + length: copying a record across files or over another offset fails the tag. The whole generation directory is sealed; opening authenticates the generation before any decrypted byte is touched.</p>
+
+<h2 id="stale">Stale is refused, not answered</h2>
+<p>Every status check fingerprints the live canonical set against the held generation; a mismatch marks stale, and search refuses until the owner rebuilds. Unfinished rebuilds are never published. The semantic-passage twin (workspace index) rebuilds incrementally from coalesced mutations with the same honesty.</p>
+
+<h2 id="hybrid">Literal first, semantic second, ties ordinal</h2>
+<p>Literal channels (name, path, heading, content) outrank all semantic neighbours; current revisions outrank retained ones (a retained literal still beats any semantic neighbour); then literal score, semantic similarity, then ordinal path/file/offset/field/chunk — equal evidence always resolves the same way. Cross-channel duplicates merge; semantic neighbours inside a literal hit fold into it. Quoted-phrase queries make the semantic channel abstain; its participation status is always reported. The embedding model is pinned (exact revision, sizes, SHA-256, validated graph); a reparse-point model directory or one wrong byte refuses.</p>
+
+<h2 id="evidence">Two-beat evidence with relation walks</h2>
+<p>Answers combine direct hits (literal tier 0, semantic tier 2) with related records up to 2 hops away (tier 1 in between) — contradictions labelled as counter-evidence. Stale direct hits keep their stale flag with reasons. Recall then passes the owner's gate: pinned/demoted/archived policies, purpose-bound agent scopes with exact-revision pins, snapshot-change aborts mid-search.</p>
+
+<h2 id="packs">Context packs: pinned is read, missing is reported</h2>
+<p>Owner-pinned files and passages are read verbatim at frozen revisions with digest re-verification; mismatches refuse the whole pack. A 64KB budget caps the pack; anything unobtainable becomes a gap notice (citation + reason), never invented text.</p>
+
+<footer><a href="https://github.com/triet4p/my-meta-brain/issues">Docs feedback</a><span>Meta Brain v2.0.1</span></footer>
+</main>
+<aside class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#derivative">The index is a derivative, never a second truth</a></li><li><a href="#bounded">Fits in RAM by construction</a></li><li><a href="#sealed">Every record sealed with its own biography</a></li><li><a href="#stale">Stale is refused, not answered</a></li><li><a href="#hybrid">Literal first, semantic second, ties ordinal</a></li><li><a href="#evidence">Two-beat evidence with relation walks</a></li><li><a href="#packs">Context packs: pinned is read, missing is reported</a></li></ol></aside>
+</div>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Installation: from download to first unlock · Meta Brain</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/reading.css">
+<script src="assets/toc.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar">
+<a class="brand" href="index.html">Meta Brain <span>Docs</span></a>
+<nav aria-label="Primary reading paths"><a href="overview.html">Map</a><a href="stage-1.html">Learning Path</a><a href="install.html" aria-current="page">Operations</a><a href="reference.html">Reference</a></nav>
+<a class="search" href="search.html">Search <span>docs</span></a>
+</div></header>
+<div class="layout">
+<details class="mobile-nav"><summary>Menu</summary><nav aria-label="Mobile menu"><section><h2>Install &amp; Use</h2><ul><li><a href="install.html" aria-current="page">Installation</a></li><li><a href="workflows.html">Business Workflows</a></li><li><a href="commands.html">CLI Command Index</a></li><li><a href="skills.html">Skills for Projects</a></li></ul></section></nav></details>
+<nav class="sidebar" aria-label="Sidebar"><section><h2>Install &amp; Use</h2><ul><li><a href="install.html" aria-current="page">Installation</a></li><li><a href="workflows.html">Business Workflows</a></li><li><a href="commands.html">CLI Command Index</a></li><li><a href="skills.html">Skills for Projects</a></li></ul></section></nav>
+<main id="main">
+<h1>Installation: from download to first unlock</h1>
+<p class="lede">Standardized from <a href="https://github.com/triet4p/my-meta-brain/blob/main/website/scenarios.html">website/scenarios.html</a>: Windows x64 only, no SDK/.NET/PowerShell needed; the installer is unsigned, so verify the SHA-256 from a trusted source — never disable SmartScreen/Defender.</p>
+
+<p>Current release <code>v2.0.1</code> (Windows x64): a <strong>CLI installer</strong> for the vault owner and an <strong>MCP ZIP</strong> for agents. The two packages are independent; you are not required to use both.</p>
+<div class="table"><table>
+<thead><tr><th>Package</th><th>Download</th><th>SHA-256</th></tr></thead>
+<tbody>
+<tr><td>CLI setup</td><td><a href="https://github.com/triet4p/my-meta-brain/releases/download/v2.0.1/MetaBrain-CLI-2.0.1.exe">MetaBrain-CLI-2.0.1.exe</a> (234,683,610 bytes)</td><td><code>c3983f740e50e920926054292ed2335c59f552b3dd4222cae960ee24521ba66b</code></td></tr>
+<tr><td>MCP server</td><td><a href="https://github.com/triet4p/my-meta-brain/releases/download/v2.0.1/MetaBrain-MCP-2.0.1.zip">MetaBrain-MCP-2.0.1.zip</a> (90,194,901 bytes)</td><td><code>45bc795c445e32aa7fb6a341019f89a4b2f439212bb89033387f5a2003c6debb</code></td></tr>
+</tbody>
+</table></div>
+<p>Check the SHA-256 before running anything. Prior releases stay available on the <a href="https://github.com/triet4p/my-meta-brain/releases">releases page</a> (<code>v2.0.0</code>, <code>v1.8.0</code>); each release's record (<a href="https://github.com/triet4p/my-meta-brain/blob/main/docs/release-2.0.1.md">docs/release-2.0.1.md</a>) binds the exact candidate, digests and verification.</p>
+
+<details class="mobile-toc"><summary>On this page</summary><ol><li><a href="#layout">Step 2 — Know the layout after install</a></li><li><a href="#start">Step 3 — Start the host and check it</a></li><li><a href="#mcp">Step 4 — Connect an agent (optional)</a></li><li><a href="#health">Step 5 — Health checks</a></li><li><a href="#uninstall">Uninstalling</a></li></ol></details><h2 id="layout">Step 2 — Know the layout after install</h2>
+<p>One install root holds separate compartments: <code>service</code> (the background process <code>MetaBrain.Connections.exe</code>), <code>cli</code> (<code>metabrain.exe</code> / <code>MetaBrain.Cli.exe</code>), <code>mcp</code> (agent bridge), a state file and the data-root marker. Adding to <code>PATH</code> is optional. Installation only creates ordinary files and folders — no permission changes, no autostart hooks. See <a href="stage-5.html#install-layout">Stage 5, section 6</a>.</p>
+
+<h2 id="start">Step 3 — Start the host and check it</h2>
+<p>Every command goes through a single background host (Stage 5, section 1). First-time sequence:</p>
+<ol>
+<li><code>metabrain lifecycle start --data-root "&lt;data-root&gt;"</code> — start the host (attaches to an already running one; never two hosts).</li>
+<li><code>metabrain lifecycle status --data-root "&lt;data-root&gt;"</code> — must report a running host and a <code>locked</code> vault (the default at startup).</li>
+<li><code>metabrain owner provision --control-pipe "&lt;control-pipe&gt;"</code> — create the vault: set a passphrase (12+ characters) and receive the <strong>recovery code shown exactly once</strong> — store it somewhere safe; losing it loses the vault.</li>
+<li><code>metabrain owner unlock --control-pipe "&lt;control-pipe&gt;"</code> — unlock with the passphrase (forgot it: <code>owner recover</code> with the recovery code).</li>
+<li><code>metabrain owner status --control-pipe "&lt;control-pipe&gt;"</code> — confirm <code>unlocked</code>.</li>
+<li><code>metabrain owner lock --control-pipe "&lt;control-pipe&gt;"</code> — lock: forget the key, drop agent sessions, stop background reads.</li>
+</ol>
+<p>Every command has its own <code>--help</code> (<code>metabrain owner --help</code> lists groups, <code>metabrain owner &lt;verb&gt; --help</code> lists exact inputs). Look everything up in the <a href="commands.html">command index</a>.</p>
+
+<h2 id="mcp">Step 4 — Connect an agent (optional)</h2>
+<p>Unzip the MCP package and point the MCP bridge at the same data root so it shares the host with the CLI. Agents start with zero rights: to read they send a request, you run <code>owner request-preview</code> then <code>owner request-approve</code> (narrowed scope), and the agent redeems the token once for a session. Full flow in <a href="workflows.html#share-agent">sharing with an agent</a> and <a href="stage-1.html#scoped-auth">Stage 1</a>.</p>
+<p>Connect it from a normal client (same machine, same data root):</p>
+<ul>
+<li>Codex: <code>codex -c 'mcp_servers.metabrain.command="&lt;dir&gt;\mcp\MetaBrain.Mcp.exe"' -c 'mcp_servers.metabrain.args=["--data-root","&lt;data-root&gt;"]'</code></li>
+<li>OMP: project-local <code>.mcp.json</code> pointing at the same <code>MetaBrain.Mcp.exe</code> with <code>--data-root</code> (or <code>--config</code>).</li>
+</ul>
+<p>The bridge negotiates MCP <code>2025-11-25</code> down to <code>2024-11-05</code> and exposes 26 scoped agent tools — catalog, request and scoped reads only, never owner authority.</p>
+
+<h2 id="health">Step 5 — Health checks</h2>
+<p><code>metabrain owner health</code> for operational health, <code>metabrain owner audit</code> for the audit log of mutating operations, <code>metabrain owner index-status</code> for search-index freshness (stale: <code>owner index-rebuild</code>). The full runbook is <a href="https://github.com/triet4p/my-meta-brain/blob/main/docs/OPERATIONS.md">docs/OPERATIONS.md</a>.</p>
+
+<h2 id="uninstall">Uninstalling</h2>
+<p>Stop the service, delete the install folder; the data folder (encrypted vault) is kept separately — deleting the vault is a different act from removing the software, never mixed. Vault format upgrades follow <a href="stage-5.html#schema-upgrade">Stage 5, section 5</a> (<code>owner upgrade</code>, roll back with <code>owner rollback</code>).</p>
+
+<footer><a href="https://github.com/triet4p/my-meta-brain/issues">Docs feedback</a><span>Meta Brain v2.0.1</span></footer>
+</main>
+<aside class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#layout">Step 2 — Know the layout after install</a></li><li><a href="#start">Step 3 — Start the host and check it</a></li><li><a href="#mcp">Step 4 — Connect an agent (optional)</a></li><li><a href="#health">Step 5 — Health checks</a></li><li><a href="#uninstall">Uninstalling</a></li></ol></aside>
+</div>
+</body>
+</html>

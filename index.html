@@ -1,128 +1,55 @@
 <!doctype html>
-<html lang="vi">
+<html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101c22">
-  <meta name="description" content="Meta Brain — bộ nhớ cá nhân mã hóa do bạn kiểm soát, với CLI và MCP độc lập.">
-  <title>Meta Brain — Bộ nhớ của bạn, quyền quyết định của bạn</title>
-  <link rel="stylesheet" href="styles.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meta Brain: your memory, your call · Meta Brain</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/reading.css">
+
 </head>
 <body>
-  <a class="skip-link" href="#main">Bỏ qua điều hướng</a>
-  <header class="topbar">
-    <a class="brand" href="#home" aria-label="Meta Brain, về đầu trang"><span class="brand-mark" aria-hidden="true">M</span><span>meta brain</span></a>
-    <nav aria-label="Điều hướng chính">
-      <a href="#choose">Chọn sản phẩm</a><a href="#start">Bắt đầu</a><a href="#scenarios">Tình huống</a><a href="#security">Bảo mật</a><a href="#help">Trợ giúp</a>
-    </nav>
-    <a class="nav-cta" href="#downloads">Bản 2.0.0 <span aria-hidden="true">↗</span></a>
-  </header>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar">
+<a class="brand" href="index.html">Meta Brain <span>Docs</span></a>
+<nav aria-label="Primary reading paths"><a href="overview.html">Map</a><a href="stage-1.html">Learning Path</a><a href="install.html">Operations</a><a href="reference.html">Reference</a></nav>
+<a class="search" href="search.html">Search <span>docs</span></a>
+</div></header>
+<div class="layout home">
+<details class="mobile-nav"><summary>Menu</summary><nav aria-label="Mobile menu"><section><h2>Paths</h2><ul><li><a href="overview.html">Overview &amp; Learning Map</a></li><li><a href="stage-1.html">Stage 1 · Vault, IPC &amp; Scoped Auth</a></li><li><a href="install.html">Installation</a></li><li><a href="reference.html">Machines, Stores &amp; Error Codes</a></li></ul></section></nav></details>
+<nav class="sidebar" aria-label="Sidebar"><section><h2>Paths</h2><ul><li><a href="overview.html">Overview &amp; Learning Map</a></li><li><a href="stage-1.html">Stage 1 · Vault, IPC &amp; Scoped Auth</a></li><li><a href="install.html">Installation</a></li><li><a href="reference.html">Machines, Stores &amp; Error Codes</a></li></ul></section></nav>
+<main id="main">
+<h1>Meta Brain: your memory, your call</h1>
+<p class="lede">An encrypted, local-first personal vault you hold the keys to: a CLI for the owner, MCP for scoped agents. This guide moves from plain business language to exact commands, every step backed by source code.</p>
 
-  <main id="main">
-    <section class="hero wrap" id="home" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <p class="eyebrow"><span class="live-dot" aria-hidden="true"></span> BỘ NHỚ CÁ NHÂN · WINDOWS X64</p>
-        <h1 id="hero-title">Giữ lại điều<br><span>đáng nhớ.</span><br>Chia sẻ có chủ đích.</h1>
-        <p class="hero-lead">Meta Brain giúp bạn lưu giữ tri thức trong vault cá nhân được mã hóa — và chỉ chia sẻ đúng phần bạn duyệt cho trợ lý AI.</p>
-        <div class="hero-actions"><a class="button button-primary" href="#choose">Chọn cách bắt đầu <span aria-hidden="true">↓</span></a><a class="text-link" href="#security">Hiểu ranh giới bảo mật <span aria-hidden="true">→</span></a></div>
-        <p class="hero-note">Bạn giữ khóa. Bạn duyệt quyền truy cập. AI không tự quyết định thay bạn.</p>
-      </div>
-      <div class="hero-art" aria-label="Minh họa vault cá nhân và các kết nối được bạn kiểm soát" role="img">
-        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
-        <div class="node node-cli"><span>⌘</span><small>CLI</small></div><div class="node node-mcp"><span>↗</span><small>MCP</small></div>
-        <div class="vault"><div class="vault-lock" aria-hidden="true">⌑</div><strong>VAULT</strong><span>do bạn kiểm soát</span><i class="vault-light"></i></div>
-        <div class="art-caption"><span class="caption-line"></span><span>Một nguồn dữ liệu<br><b>hai lối vào độc lập</b></span></div>
-      </div>
-      <div class="hero-meta"><span>PHIÊN BẢN <b>2.0.0</b></span><span>64-BIT WINDOWS</span><span>CHƯA KÝ SỐ <i>·</i> SHA-256 để kiểm tra tính toàn vẹn</span></div>
-    </section>
+<div class="story-box">
+<p><strong>Why the system has to be shaped exactly like this:</strong> you jot down “should we add RAM to Redis?”, an AI proposes an answer, then you lock the machine and go to sleep. In the morning three questions need correct answers: which sentence is yours and which is the AI's? Who may read this note — even if the machine is lost? And if two people edit at once, who wins without losing anyone's words? Meta Brain answers with three locks: separate author from recorder (Stage 2), fully encrypted with lock-means-forget-the-key (Stage 1), and edits accepted only at the exact revision (Stage 2–3).</p>
+</div>
 
-    <section class="section section-light" id="choose" aria-labelledby="choose-title">
-      <div class="wrap">
-        <div class="section-head"><div><p class="eyebrow">BẮT ĐẦU TỪ ĐÂU?</p><h2 id="choose-title">Chọn cách làm việc<br>của bạn.</h2></div><p>Hai sản phẩm riêng biệt, cùng dùng một vault và runtime. Bạn không cần cài cả hai.</p></div>
-        <div class="product-grid">
-          <article class="product-card product-featured"><div class="product-top"><span class="product-icon" aria-hidden="true">⌘</span><span class="product-tag">CHO NGƯỜI DÙNG TERMINAL</span></div><h3>Meta Brain CLI</h3><p>Dùng các lệnh rõ ràng để quản lý vault, workspace, ghi chú, tìm kiếm hybrid cục bộ trên passage index mã hóa, xem trước/sửa tài liệu có revision trong trình duyệt (tùy chọn), duyệt sáu góc nhìn cognitive cùng lifecycle và phê duyệt chia sẻ.</p><ul><li>Bộ cài CLI riêng</li><li>Không cần PowerShell bootstrap</li><li>Dùng trực tiếp executable đã cài</li></ul><a class="card-link" href="#cli-start">Hướng dẫn CLI <span>→</span></a><a class="button button-dark" href="#download-cli">Tải bộ cài CLI</a></article>
-          <article class="product-card"><div class="product-top"><span class="product-icon icon-blue" aria-hidden="true">↗</span><span class="product-tag">CHO CODEX / OH MY PI</span></div><h3>MCP Server</h3><p>Kết nối trợ lý tương thích MCP qua stdio, dùng gói độc lập và giữ quyền duyệt ở phía bạn.</p><ul><li>ZIP tự chứa, độc lập với CLI</li><li>Cấu hình đường dẫn executable đã giải nén</li><li>Không cần SDK, repo hoặc runtime .NET</li></ul><a class="card-link" href="#integrations">Cấu hình Codex / OMP <span>→</span></a><a class="button button-outline" href="#download-mcp">Tải gói MCP</a></article>
-        </div>
-        <p class="platform-note"><span aria-hidden="true">ℹ</span> Bản này dành cho Windows x64. Chỉ nêu tương thích với phiên bản Windows 64-bit còn được .NET 10 hỗ trợ tại thời điểm phát hành; CLI và MCP không cần khả năng desktop/WPF. Không khẳng định mọi SKU đã được kiểm thử. Linux, macOS và ARM không thuộc phạm vi. Owner UI 1.1.0 là sản phẩm WPF legacy đã đóng băng, không có bản cài mới trong 1.7. Bộ cài CLI và MCP cần Microsoft Visual C++ v14 x64 Redistributable 14.43.34808 trở lên do owner tự cài từ Microsoft; Meta Brain không kèm, không tải và không tự cài. Tìm kiếm hybrid cần một thư mục model E5 cục bộ do owner tự chọn.</p>
-      </div>
-    </section>
+<div class="start">
+<p><a href="overview.html"><strong>1. Overview &amp; Map</strong></a> — The big picture: which actors, which boundaries, which order to learn.</p>
+<p><a href="install.html"><strong>2. Install &amp; Use</strong></a> — From release download to first unlock, then business workflows task by task.</p>
+<p><a href="reference.html"><strong>3. Reference</strong></a> — CLI command index, machines/stores, error codes, project skills.</p>
+</div>
 
-    <section class="section downloads" id="downloads" aria-labelledby="downloads-title">
-      <div class="wrap">
-        <div class="section-head"><div><p class="eyebrow">B&#7842;N PH&#193;T H&#192;NH</p><h2 id="downloads-title">B&#7843;n ph&#225;t h&#224;nh<br>2.0.0.</h2></div><div class="release-alert"><span class="alert-dot"></span><span><b>B&#7843;n ph&#225;t h&#224;nh 2.0.0 (release-ready)</b><br>Meta Brain 2.0.0 release-ready candidate. C&#225;c li&#234;n k&#7871;t b&#234;n d&#432;&#7899;i tr&#7887; t&#7899;i GitHub Release v2.0.0 (published 2026-11-22, id 454321658).</span></div></div>
-        <div class="candidate-banner"><span class="candidate-mark" aria-hidden="true">◎</span><div><strong>B&#7842;N PH&#193;T H&#192;NH 2.0.0 &#183; RELEASE-READY</strong><p>Định danh ứng viên <code>bc8ebc909aa8</code> · mã nguồn <code>a5e13717a31ee2b817f1e2c0daa29f395a80f64a</code> · SHA-256 cây nguồn <code>7eb452354d391c5673465f15d7ec3be2d579bea604d407e4bee89441563c4fcd</code></p></div></div>
-        <div class="download-list">
-          <article class="download-row" id="download-cli"><div class="download-product"><span class="mini-icon">⌘</span><div><h3>CLI · Windows x64</h3><p>Bộ cài độc lập · 234654938 bytes</p></div></div><a class="download-action" href="https://github.com/triet4p/my-meta-brain/releases/download/v2.0.0/MetaBrain-CLI-2.0.0.exe" download>T&#7843;i b&#7843;n ph&#225;t h&#224;nh 2.0.0 <span aria-hidden="true">&darr;</span></a><details class="checksum"><summary>SHA-256</summary><code>e08c03e6d9db8833b2794f179d6e12550dcdffe3b9894f8c7d61315dc1bff772</code></details></article>
-          <article class="download-row" id="download-mcp"><div class="download-product"><span class="mini-icon blue">↗</span><div><h3>MCP Server · Windows x64</h3><p>Gói ZIP độc lập · 90184857 bytes</p></div></div><a class="download-action" href="https://github.com/triet4p/my-meta-brain/releases/download/v2.0.0/MetaBrain-MCP-2.0.0.zip" download>T&#7843;i b&#7843;n ph&#225;t h&#224;nh 2.0.0 <span aria-hidden="true">&darr;</span></a><details class="checksum"><summary>SHA-256</summary><code>cc733b1d8e3fa8ac3fd1b3c56a6d0a93a09a7b2643e91d7218434112e8a76b98</code></details></article>
-        </div>
-        <p class="platform-note"><span aria-hidden="true">ℹ</span> B&#7843;n ph&#225;t h&#224;nh 2.0.0 release-ready; evidence review PASS G2-T2-C1, checkpoint 54d6cd27, frozen assets e08c03e6... / cc733b1d...; không có bộ cài Owner UI. WPF Owner UI 1.1.0 vẫn giữ nguyên tại <a href="https://github.com/triet4p/my-meta-brain/releases/tag/v1.1.0">Release v1.1.0</a>; các bản 1.0.0 đến 1.6.0 vẫn giữ nguyên, trong đó <a href="https://github.com/triet4p/my-meta-brain/releases/tag/v1.6.0">v1.6.0</a> l&#224; b&#7843;n CLI + MCP 2.0.0 release-ready. C&#225;c li&#234;n k&#7871;t t&#7843;i xu&#7889;ng &#7903; tr&#234;n tr&#7887; t&#7899;i asset c&#244;ng khai ch&#237;nh x&#225;c c&#7911;a Release v2.0.0.</p>
-        <div class="signing-note"><span aria-hidden="true">!</span><p><b>Các bộ cài chưa được ký số.</b> SHA-256 chỉ giúp xác minh tệp có khớp với checksum công bố; nó không xác thực danh tính nhà phát hành. Không tắt SmartScreen, Defender hay chính sách bảo mật để cài.</p></div>
-      </div>
-    </section>
+<h2 id="stages">The 5-stage path</h2>
+<div class="table"><table>
+<thead><tr><th>Stage</th><th>Scope</th><th>Core question</th></tr></thead>
+<tbody>
+<tr><td><a href="stage-1.html"><strong>Stage 1</strong></a></td><td>Vault, IPC &amp; scoped auth</td><td>Who may touch what? What does lock forget?</td></tr>
+<tr><td><a href="stage-2.html"><strong>Stage 2</strong></a></td><td>Epistemic core &amp; relations</td><td>Whose words? What evidence? Who wins a clash?</td></tr>
+<tr><td><a href="stage-3.html"><strong>Stage 3</strong></a></td><td>Ingestion, workspace &amp; bridge</td><td>How does outside data enter cleanly?</td></tr>
+<tr><td><a href="stage-4.html"><strong>Stage 4</strong></a></td><td>Encrypted search &amp; recall</td><td>Literal or semantic search without leaks? Stale?</td></tr>
+<tr><td><a href="stage-5.html"><strong>Stage 5</strong></a></td><td>Operations &amp; maintenance</td><td>One house one owner, backups, true delete, upgrades?</td></tr>
+</tbody>
+</table></div>
 
-    <section class="section section-light" id="start" aria-labelledby="start-title">
-      <div class="wrap"><div class="section-head"><div><p class="eyebrow">ĐƯỜNG ĐI NHANH</p><h2 id="start-title">Từ tải về<br>đến bước đầu tiên.</h2></div><p>Chọn hướng dẫn đúng với sản phẩm. Cài đặt không tự tạo vault, mở khóa hay bật chạy cùng máy.</p></div>
-        <div class="start-grid">
-          <article class="start-card" id="cli-start"><span class="step-number">01 / CLI</span><h3>Cài CLI và mở trợ giúp</h3><p>Tải bộ cài CLI riêng, làm theo cửa sổ cài đặt rồi gọi executable đã cài trực tiếp.</p><pre><code>MetaBrain.Cli.exe --version
-MetaBrain.Cli.exe --help
-MetaBrain.Cli.exe lifecycle start --data-root &lt;thư-mục-dữ-liệu&gt;</code></pre><p>Host bắt đầu ở trạng thái khóa. Tạo vault và mở khóa là thao tác riêng do bạn chủ động.</p><a class="inline-link" href="https://github.com/triet4p/my-meta-brain/blob/main/docs/OPERATIONS.md#2.2-immutable-release-candidates-and-cli-setup">Chi tiết cài CLI trong runbook <span>→</span></a></article>
-          <article class="start-card" id="integrations"><span class="step-number">02 / CODEX + OMP</span><h3>Kết nối MCP theo phạm vi dự án</h3><p>Giải nén ZIP đầy đủ vào thư mục ổn định. Trỏ cấu hình client tới đường dẫn tuyệt đối của <code>mcp/MetaBrain.Mcp.exe</code>; chọn đúng một đối số <code>--data-root</code> hoặc <code>--config</code>.</p><p>Không cần cài CLI, sửa hồ sơ toàn cục, SDK hay PowerShell.</p><a class="inline-link" href="https://github.com/triet4p/my-meta-brain/blob/main/docs/OPERATIONS.md#321-mcp-client-registration-standalone-package-100">Cấu hình Codex CLI / Oh My Pi <span>→</span></a><p class="compat-note">Phiên bản client quan sát trong bằng chứng tương thích trước đây: Codex CLI 0.164.0 và Oh My Pi 18.12.6; đây không phải giới hạn hỗ trợ tối thiểu/tối đa.</p></article>
-        </div>
-      </div>
-    </section>
+<h2 id="how-to-read">Every word has a code witness</h2>
+<p>Each walkthrough names files and line ranges read directly from the repository (<a href="https://github.com/triet4p/my-meta-brain/blob/main/docs/learn/README.md">docs/learn/README.md</a> is the original learning map; the deep notes stay in Vietnamese). Command names, error codes and class names are kept verbatim in <code>code</code> so lookup matches the source exactly.</p>
 
-    <section class="section scenario-section" id="scenarios" aria-labelledby="scenarios-title"><div class="wrap"><div class="section-head"><div><p class="eyebrow">BẠN MUỐN LÀM GÌ?</p><h2 id="scenarios-title">Đi thẳng đến<br>tình huống.</h2></div><p>Hướng dẫn thực hành theo từng tình huống, dùng đường CLI đầy đủ và MCP cho agent. Các ví dụ dùng dữ liệu giả định. Owner UI 1.1.0 là sản phẩm legacy đã đóng băng, không có đường hướng dẫn trong trang này và không được 1.6 nâng cấp tại chỗ.</p></div><div class="scenario-grid">
-      <a href="scenarios.html#first"><span class="scenario-no">01</span><span><b>Bắt đầu lần đầu</b><small>Cài, chọn root, start, provision, unlock, status, lock</small></span><span class="arrow">↗</span></a>
-      <a href="scenarios.html#capture"><span class="scenario-no">02</span><span><b>Ghi research hoặc note</b><small>Capture nguồn trước, đọc lại, không fetch/provider tự động</small></span><span class="arrow">↗</span></a>
-      <a href="scenarios.html#recall"><span class="scenario-no">03</span><span><b>Tìm lỗi hoặc quyết định cũ</b><small>Search, filter, evidence, history, stale-index</small></span><span class="arrow">↗</span></a>
-      <a href="scenarios.html#sessions"><span class="scenario-no">04</span><span><b>Dùng lại session coding</b><small>Enroll/refresh nguồn read-only, preservation opt-in</small></span><span class="arrow">↗</span></a>
-      <a href="scenarios.html#sharing"><span class="scenario-no">05</span><span><b>Giới hạn quyền agent</b><small>Catalog, preview, narrow, approve, handoff, revoke</small></span><span class="arrow">↗</span></a>
-      <a href="scenarios.html#review"><span class="scenario-no">06</span><span><b>Review đề xuất và quan hệ</b><small>Publish/reject, typed relation, pin, needs-review, unlink/undo</small></span><span class="arrow">↗</span></a>
-      <a href="scenarios.html#lifecycle"><span class="scenario-no">07</span><span><b>Kết thúc và giữ dữ liệu</b><small>Lock, backup, restore, upgrade, uninstall</small></span><span class="arrow">↗</span></a>
-      <a href="scenarios.html#documents"><span class="scenario-no">08</span><span><b>Tìm và xem trước tài liệu</b><small>Search workspace, open preview/edit, revision, conflict, lock</small></span><span class="arrow">↗</span></a>
-      <a href="scenarios.html#cognitive"><span class="scenario-no">09</span><span><b>Ghi và duyệt cognitive annotation</b><small>Sáu facets, nguyên văn nguồn, review, lifecycle và recall</small></span><span class="arrow">↗</span></a>
-      <a href="scenarios.html#hybrid"><span class="scenario-no">10</span><span><b>Tìm kiếm hybrid cục bộ</b><small>Passage index, model E5, literal/semantic, relation candidates và giải thích</small></span><span class="arrow">↗</span></a>
-      <a href="codex.html"><span class="scenario-no">C</span><span><b>Kết nối Codex CLI</b><small>Cấu hình process-scoped, path quoting chính xác</small></span><span class="arrow">↗</span></a>
-      <a href="omp.html"><span class="scenario-no">O</span><span><b>Kết nối Oh My Pi</b><small>Project-local .omp/mcp.json</small></span><span class="arrow">↗</span></a>
-    </div></div></section>
+<footer><a href="https://github.com/triet4p/my-meta-brain/issues">Docs feedback</a><span>Meta Brain v2.0.1</span></footer>
+</main>
 
-    <section class="section security-section" id="security" aria-labelledby="security-title"><div class="wrap security-layout"><div><p class="eyebrow">THIẾT KẾ QUANH QUYỀN KIỂM SOÁT</p><h2 id="security-title">Vault của bạn.<br>Quyền duyệt của bạn.</h2><p class="security-intro">Meta Brain giữ vault mã hóa dưới quyền kiểm soát của chủ sở hữu. Ứng dụng khởi động ở trạng thái khóa; việc cho trợ lý truy cập cần sự chấp thuận cụ thể của bạn.</p><a class="inline-link" href="https://github.com/triet4p/my-meta-brain/blob/main/README.md#security--scoped-sharing-model">Đọc mô hình chia sẻ và ranh giới bảo mật <span>→</span></a></div><div class="security-points">
-      <article><span>01</span><div><h3>Chia sẻ theo phạm vi</h3><p>Trợ lý chỉ thấy phần catalog bạn công bố. Yêu cầu truy cập cần được bạn xem xét và chấp thuận với quyền, mục dữ liệu và thời hạn phù hợp.</p></div></article>
-      <article><span>02</span><div><h3>Quyền sở hữu dữ liệu không biến mất</h3><p>Khóa vault và thu hồi phiên chặn các lần đọc tiếp theo qua Meta Brain. Nhưng điều đó không xóa nội dung mà một mô hình đã nhận trước đó.</p></div></article>
-      <article><span>03</span><div><h3>Không chống lại cùng tài khoản máy</h3><p>Meta Brain không bảo vệ khỏi người hoặc tiến trình khác có cùng quyền hệ điều hành với chủ sở hữu khi vault đang mở. Đây không phải sandbox cho Codex hay OMP.</p></div></article>
-      <article><span>04</span><div><h3>Một nguồn dữ liệu, hai lối vào</h3><p>CLI và MCP dùng chung instance/runtime và cùng trạng thái có thẩm quyền — không tạo một vault riêng cho từng client. Owner UI 1.1.0 là sản phẩm legacy đã đóng băng.</p></div></article>
-    </div></div></section>
-
-    <section class="section faq-section section-light" id="help" aria-labelledby="help-title"><div class="wrap"><div class="section-head"><div><p class="eyebrow">GIẢI ĐÁP & XỬ LÝ SỰ CỐ</p><h2 id="help-title">Rõ ràng trước<br>khi bạn bắt đầu.</h2></div><a class="inline-link" href="https://github.com/triet4p/my-meta-brain/blob/main/docs/OPERATIONS.md">Mở runbook đầy đủ <span>→</span></a></div><div class="faq-list">
-      <details><summary>Meta Brain có tự gửi dữ liệu lên nhà cung cấp AI không?</summary><p>Không tự động. Kết nối MCP phục vụ công cụ và quyền truy cập có phạm vi; việc gửi ngữ cảnh tới nhà cung cấp phụ thuộc ứng dụng AI và lựa chọn chia sẻ của bạn. Chỉ phê duyệt nội dung/phạm vi phù hợp với đích đến và ngữ cảnh mô hình dự kiến.</p></details>
-      <details><summary>Khóa vault hoặc thu hồi quyền có xóa nội dung đã chia sẻ không?</summary><p>Không. Khóa vault làm mất hiệu lực phiên truy cập hiện tại qua Meta Brain; thu hồi chặn lần truy cập tiếp theo. Nội dung đã được gửi ra ngoài không thể được Meta Brain thu hồi khỏi mô hình hay nhà cung cấp.</p></details>
-      <details><summary>Ứng dụng có hoạt động trên macOS, Linux hoặc ARM không?</summary><p>Không. Bản 2.0.0 này dành cho Windows x64. Hệ điều hành được nêu tương thích là các bản Windows 64-bit còn được .NET 10 hỗ trợ; CLI và MCP không cần khả năng desktop/WPF. Không có khẳng định từng SKU đã được kiểm thử.</p></details>
-      <details><summary>Tôi có cần cài .NET, SDK hoặc PowerShell không?</summary><p>Không để sử dụng các gói tự chứa. Bộ cài CLI là một executable; MCP là ZIP tự chứa. Không cần bootstrap PowerShell. PowerShell và .NET SDK chỉ dành cho quy trình phát triển/xây dựng trong repo. Ngoại lệ duy nhất là Microsoft Visual C++ v14 x64 Redistributable do bạn tự cài từ Microsoft (xem câu hỏi bên dưới).</p></details>
-      <details><summary>Tôi đang cài Owner UI 1.1.0 — bản 1.6 có nâng cấp nó không?</summary><p>Không. Owner UI 1.1.0 là sản phẩm WPF legacy đã đóng băng; 1.6 chỉ phát hành CLI và MCP. Bộ cài 1.6 từ chối thay đổi một cài đặt 1.1.0 hoặc hỗn hợp tại chỗ và giữ nguyên mọi file, dữ liệu và tiến trình của bản cũ. Hãy cài 1.6 vào install root riêng với data root và endpoint riêng; xem runbook phần chuyển đổi hỗ trợ.</p></details>
-      <details><summary>Tìm kiếm hybrid có cần mô hình hoặc gửi dữ liệu lên cloud không?</summary><p>Bạn phải tự chọn một thư mục model E5 cục bộ đúng phiên bản đã ghim. Gói phát hành không kèm trọng số model, không tự tải và không gọi nhà cung cấp embedding cloud; thiếu hoặc sai model thì lệnh hybrid từ chối thay vì âm thầm chuyển sang lexical. Ứng dụng không lưu đường dẫn model và xóa lựa chọn/cache khi vault khóa.</p></details>
-      <details><summary>Bộ cài hoặc MCP báo thiếu Microsoft Visual C++ runtime?</summary><p>Bản 1.6 cần Microsoft Visual C++ v14 x64 Redistributable phiên bản 14.43.34808 trở lên do bạn tự cài từ trang chính thức của Microsoft. Meta Brain không kèm, không tải và không tự cài runtime này; bộ cài và MCP từ chối trước khi thay đổi file hay data root nếu thiếu hoặc quá cũ. Windows 10+ có Universal CRT của hệ điều hành nhưng không cung cấp các import VCRUNTIME.</p></details>
-      <details><summary>Windows cảnh báo vì bộ cài chưa ký số — tôi nên làm gì?</summary><p>Bản 2.0.0 chưa ký số. Dừng lại nếu bạn không thể xác minh nguồn và checksum; không vô hiệu hóa SmartScreen, Defender hoặc chính sách máy để tiếp tục.</p></details>
-      <details><summary>Checksum SHA-256 xác nhận điều gì?</summary><p>Nó giúp so sánh bytes của tệp tải về với giá trị công bố. Nó không chứng minh ai đã phát hành tệp. Chỉ dùng checksum từ một nguồn bạn tin cậy.</p></details>
-      <details><summary>Codex / Oh My Pi không khởi chạy được MCP?</summary><p>Giữ nguyên cấu trúc ZIP sau khi giải nén; kiểm tra đường dẫn tuyệt đối tới <code>mcp/MetaBrain.Mcp.exe</code>, dùng đúng một cặp đối số, và bảo đảm cấu hình đặt ở phạm vi dự án/client bạn dự định. Runbook có ví dụ và lưu ý escape đường dẫn.</p></details>
-      <details><summary>CLI báo host không khả dụng hoặc vault đang khóa?</summary><p>Kiểm tra trạng thái bằng lệnh lifecycle phù hợp, chọn đúng data root của instance và chỉ thực hiện thao tác owner khi vault được mở khóa có chủ ý. Xem mã lỗi và bước khắc phục trong phần vận hành của runbook.</p></details>
-    </div></div></section>
-
-    <section class="release-notes" id="release-notes" aria-labelledby="notes-title">
-      <div class="wrap notes-inner">
-        <div><p class="eyebrow">GHI CHÚ PHÁT HÀNH</p><h2 id="notes-title">2.0.0 <span>·</span> Windows x64</h2></div>
-        <div>
-          <p><b>Trạng thái 2.0.0:</b> 2.0.0 đã phát hành công khai (v2.0.0, 2026-11-22, release id 454321658); 1.8.0 là bản phát hành trước đó. Chi tiết review/checkpoint bên dưới. Phạm vi 2.0.0 gồm workspace làm mặc định của lệnh <code>metabrain</code> và tùy chọn đăng ký user PATH; migration opt-in, resume, purge/export và CLI daily-use vẫn được giữ nguyên. Evidence review PASS (G2-T2-C1), checkpoint 54d6cd27 v&#224; b&#7843;n t&#7843;i xu&#7889;ng c&#244;ng khai; 2.0.0 release-ready candidate. C&#243; th&#7875; c&#7845;u h&#236;nh client t&#7899;i asset c&#244;ng khai ch&#237;nh x&#225;c &#273;&#227; verify c&#7911;a Release v2.0.0.</p>
-          <p>Phạm vi T5 bổ sung MCP theo phiên bản: yêu cầu folder chỉ tạo receipt không có quyền; D108 file-read, D111 cognitive/hybrid/relation recall và D110 context pack cần các owner grant riêng. Source read và proposal cũng tách quyền riêng. Context pack chỉ trả entry verbatim đã pin, vừa ngân sách và đúng relation scope; không tự tóm tắt, gọi provider hay cấp quyền owner.</p>
-          <p>MCP dùng stdio/JSON-RPC và hỗ trợ protocol <code>2025-11-25</code>, <code>2025-06-18</code>, <code>2025-03-26</code>, <code>2024-11-05</code>; protocol không biết/không có offer dùng <code>2025-11-25</code>. S18 không thêm tool MCP mới; bề mặt MCP được kế thừa từ bản 1.8.0 đã kiểm chứng. Codex CLI 0.164.0 và OMP 18.20.0 là evidence point lịch sử, không phải dải tương thích SDK/client hay smoke normal-client của gói 2.0.0.</p>
-          <p>Chỉ có CLI setup riêng và MCP ZIP tự chứa; không có bộ cài Owner UI mới. Migration legacy → workspace là opt-in có xác nhận kiểu, chỉ chuyển bản gốc có byte chính xác trong ngưỡng 1 MiB và không mang zone; bản cấu trúc/quá khổ/có zone ở lại legacy và được báo cáo. Không tự migrate/reset vault trên cài đặt owner; rollback chỉ khôi phục toàn vault từ backup đã verify. Trạng thái ký số: <b>chưa ký</b>. SHA-256 kiểm tra tính toàn vẹn, không xác thực nhà phát hành.</p>
-          <p>Giấy phép dự án: <a href="https://github.com/triet4p/my-meta-brain/blob/main/LICENSE">MIT</a>, Copyright (c) 2026 triet4p. Gói chính xác, dependency/license inventory, provenance và SHA-256 được ghi trong <a href="https://github.com/triet4p/my-meta-brain/blob/main/docs/release-2.0.0.md">bản ghi release 2.0.0</a>; published v2.0.0 (2026-11-22, id 454321658); tag bdab94b3.</p>
-          <a class="inline-link" href="https://github.com/triet4p/my-meta-brain/blob/main/docs/release-2.0.0.md">Bản ghi candidate và giới hạn <span>&rarr;</span></a> &middot; <a class="inline-link" href="https://github.com/triet4p/my-meta-brain/blob/main/CHANGELOG.md">Xem changelog đầy đủ <span>&rarr;</span></a>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="footer"><div class="wrap footer-inner"><a class="brand" href="#home"><span class="brand-mark" aria-hidden="true">M</span><span>meta brain</span></a><p>Bộ nhớ cá nhân, do bạn làm chủ.</p><div><a href="scenarios.html">Hướng dẫn</a><a href="codex.html">Codex</a><a href="omp.html">OMP</a><a href="https://github.com/triet4p/my-meta-brain/blob/main/README.md">README</a><a href="operations.html">Runbook</a><a href="https://github.com/triet4p/my-meta-brain/blob/main/CHANGELOG.md">Changelog</a><a href="https://github.com/triet4p/my-meta-brain/blob/main/LICENSE">MIT License</a></div></div><div class="wrap footer-bottom"><span>Meta Brain 2.0.0 · Published release</span><span>Copyright (c) 2026 triet4p · MIT License · Trang tĩnh · Không gọi mạng bên thứ ba khi hiển thị</span></div></footer>
+</div>
 </body>
 </html>
-

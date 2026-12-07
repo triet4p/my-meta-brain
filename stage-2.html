@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stage 2: knowledge with protected integrity · Meta Brain</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/reading.css">
+<script src="assets/toc.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar">
+<a class="brand" href="index.html">Meta Brain <span>Docs</span></a>
+<nav aria-label="Primary reading paths"><a href="overview.html">Map</a><a href="stage-1.html" class="path-active">Learning Path</a><a href="install.html">Operations</a><a href="reference.html">Reference</a></nav>
+<a class="search" href="search.html">Search <span>docs</span></a>
+</div></header>
+<div class="layout">
+<details class="mobile-nav"><summary>Menu</summary><nav aria-label="Mobile menu"><section><h2>Vertical slices</h2><ul><li><a href="stage-1.html">Stage 1 · Vault, IPC &amp; Scoped Auth</a></li><li><a href="stage-2.html" aria-current="page">Stage 2 · Epistemic Core &amp; Relations</a></li><li><a href="stage-3.html">Stage 3 · Ingestion &amp; Workspace</a></li><li><a href="stage-4.html">Stage 4 · Encrypted Search &amp; Recall</a></li><li><a href="stage-5.html">Stage 5 · Operations &amp; Maintenance</a></li></ul></section></nav></details>
+<nav class="sidebar" aria-label="Sidebar"><section><h2>Vertical slices</h2><ul><li><a href="stage-1.html">Stage 1 · Vault, IPC &amp; Scoped Auth</a></li><li><a href="stage-2.html" aria-current="page">Stage 2 · Epistemic Core &amp; Relations</a></li><li><a href="stage-3.html">Stage 3 · Ingestion &amp; Workspace</a></li><li><a href="stage-4.html">Stage 4 · Encrypted Search &amp; Recall</a></li><li><a href="stage-5.html">Stage 5 · Operations &amp; Maintenance</a></li></ul></section></nav>
+<main id="main"><p class="crumb"><a href="stage-1.html">Learning Path</a> <span aria-hidden="true">/</span> Vertical slices</p>
+<h1>Stage 2: knowledge with protected integrity</h1>
+<p class="lede">How Meta Brain keeps stored thought honest: six independent axes instead of one fuzzy “confidence”, mass-assignment-proof DTOs, optimistic concurrency down to disk, locked attribution, idempotent proposals, crash-safe reviews, honest time, and cycle-guarded relations.</p>
+
+<div class="story-box">
+<p><strong>Connecting from Stage 1:</strong> the vault now opens for you and scoped sessions exist for agents. The next danger is quieter than theft: an AI sentence filed as your belief, two editors silently overwriting each other, a reminder mistaken for completion. This stage makes each of those structurally impossible.</p>
+</div>
+
+<details class="mobile-toc"><summary>On this page</summary><ol><li><a href="#axes">Six axes, never one “confidence”</a></li><li><a href="#occ">Three DTO layers, then compare-and-swap to disk</a></li><li><a href="#proposals">Agents propose; deterministic IDs make retries safe</a></li><li><a href="#review">Owner review that survives a crash mid-click</a></li><li><a href="#lifecycle">Time stays honest; reminders are not completions</a></li><li><a href="#relations">Relations say what kind, and cycles are refused</a></li></ol></details><h2 id="axes">Six axes, never one “confidence”</h2>
+<p>“Redis OOMs on keys without TTL” could be an AI guess, a benchmark result, an open question, or your confirmed decision — one <code>confidence</code> number blends them into hallucination. Every item declares kind, author (<code>User/Assistant/Tool/External</code>), recorder (<code>Owner/Agent/StructuringJob</code>, stamped by the server), formation, evidence level and abstraction level separately, with cross-rules enforced: AI/tool output can never claim <code>UserConfirmed</code>; questions stay <code>Unverified</code>. Security zone lives in the envelope (access), collection lives outside it (grouping grants nothing). (<a href="https://github.com/triet4p/my-meta-brain/blob/main/src/MetaBrain.Core/Domain/MemoryItems.cs#L26-L90">MemoryItems.cs</a>)</p>
+
+<h2 id="occ">Three DTO layers, then compare-and-swap to disk</h2>
+<p>Callers send drafts (content only); the server assembles the sealed envelope (ID/zone from approved params, recorder from the trusted context); readers get the envelope plus the live revision. Missing fields are refused — nothing defaults to <code>Unknown</code>. Revising a non-User author's record keeps author/formation/evidence byte-identical (<code>PreserveAttribution</code>): you may edit titles and bodies but never launder AI words into user words. Writes are optimistic-concurrency gated, zone-locked, and shadow-paged: new ciphertext file first, atomic manifest commit second, old file deleted last — a crash mid-write leaves the old revision intact for the next unlock to reconcile.</p>
+
+<h2 id="proposals">Agents propose; deterministic IDs make retries safe</h2>
+<p>An agent never writes knowledge — it files a <code>prop-…</code> proposal into an approved inbox. The proposal ID derives from <code>(grant, destination, idempotency key)</code> and the payload hash excludes server timestamps: same key + same content replays the original (safe retry), same key + different content fails, different grants never collide. Evidence upgrades are barred on the agent path (kept only as “agent claims user confirmed”).</p>
+
+<h2 id="review">Owner review that survives a crash mid-click</h2>
+<p>Publishing touches two encrypted records (the item, then the lifecycle decision). If power dies between them, the retry compares semantic content and resumes instead of duplicating or false-conflicting. Rejecting a revise records the rejection on the review item only — the subject keeps revision, content and state. The <code>prop-…</code> record itself is never edited, preserving the AI's original words for audit.</p>
+
+<h2 id="lifecycle">Time stays honest; reminders are not completions</h2>
+<p>One subject holds at most one lifecycle record with independent publication/question/intention axes; notified/acknowledged flags never imply done. Timestamps keep their granularity (month ≠ exact instant) parsed by a strict lexer. Pin/demote/archive live in a separate policy file — re-ranking never bumps revisions or stales the index.</p>
+
+<h2 id="relations">Relations say what kind, and cycles are refused</h2>
+<p>Seven explicit kinds (<code>related_to</code> never implies <code>supports</code>); endpoints, kind and reason immutable after creation; agent links always proposed with caller words kept as claims. Cycle checks run only on evidence edges under a mutation gate; staleness is computed at read time with bounded transitive propagation; agent reads need both endpoints or get <code>(null, null)</code> — no existence oracle.</p>
+
+<footer><a href="https://github.com/triet4p/my-meta-brain/issues">Docs feedback</a><span>Meta Brain v2.0.1</span></footer>
+</main>
+<aside class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#axes">Six axes, never one “confidence”</a></li><li><a href="#occ">Three DTO layers, then compare-and-swap to disk</a></li><li><a href="#proposals">Agents propose; deterministic IDs make retries safe</a></li><li><a href="#review">Owner review that survives a crash mid-click</a></li><li><a href="#lifecycle">Time stays honest; reminders are not completions</a></li><li><a href="#relations">Relations say what kind, and cycles are refused</a></li></ol></aside>
+</div>
+</body>
+</html>

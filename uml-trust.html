@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trust &amp; Data Boundary: two doors, one key lifecycle · Meta Brain</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/reading.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar">
+<a class="brand" href="index.html">Meta Brain <span>Docs</span></a>
+<nav aria-label="Primary reading paths"><a href="overview.html" class="path-active">Map</a><a href="stage-1.html">Learning Path</a><a href="install.html">Operations</a><a href="reference.html">Reference</a></nav>
+<a class="search" href="search.html">Search <span>docs</span></a>
+</div></header>
+<div class="layout">
+<details class="mobile-nav"><summary>Menu</summary><nav aria-label="Mobile menu"><section><h2>Diagrams &amp; Overview</h2><ul><li><a href="overview.html">Overview &amp; Learning Map</a></li><li><a href="uml-usecase.html">Use Case Diagram</a></li><li><a href="uml-architecture.html">Component &amp; Runtime Diagram</a></li><li><a href="uml-trust.html" aria-current="page">Trust &amp; Data Boundary</a></li><li><a href="uml-seq1.html">Stage 1 Sequence · Backbone</a></li><li><a href="uml-seq2.html">Stage 2 Sequence · Knowledge</a></li></ul></section></nav></details>
+<nav class="sidebar" aria-label="Sidebar"><section><h2>Diagrams &amp; Overview</h2><ul><li><a href="overview.html">Overview &amp; Learning Map</a></li><li><a href="uml-usecase.html">Use Case Diagram</a></li><li><a href="uml-architecture.html">Component &amp; Runtime Diagram</a></li><li><a href="uml-trust.html" aria-current="page">Trust &amp; Data Boundary</a></li><li><a href="uml-seq1.html">Stage 1 Sequence · Backbone</a></li><li><a href="uml-seq2.html">Stage 2 Sequence · Knowledge</a></li></ul></section></nav>
+<main id="main"><p class="crumb"><a href="overview.html">Map</a> <span aria-hidden="true">/</span> Diagrams &amp; Overview</p>
+<h1>Trust &amp; Data Boundary: two doors, one key lifecycle</h1>
+<p>How <code>ControlPipe</code> and <code>AgentPipe</code> stay apart, how Windows SID picks the principal, how the key lives and dies with the unlock epoch, and how DPAPI carries tokens without the server ever storing them.</p>
+<p><a href="diagrams/trust-boundary-diagram.html">Open full screen ↗</a></p>
+<iframe class="diagram-frame" src="diagrams/trust-boundary-diagram.html" title="Meta Brain trust and data boundary" loading="lazy"></iframe>
+<h2 id="how-to-read">How to read it</h2>
+<p>Follow the key from passphrase to zeroed memory, and the token from owner approval to single-use redemption. Every boundary node opens the check that enforces it (SID verify, channel allowlist, tombstone-before-disclosure, authorize-decrypt-reauthorize). The full call order is in <a href="uml-seq1.html">Stage 1 Sequence</a>.</p>
+
+<footer><a href="https://github.com/triet4p/my-meta-brain/issues">Docs feedback</a><span>Meta Brain v2.0.1</span></footer>
+</main>
+
+</div>
+</body>
+</html>

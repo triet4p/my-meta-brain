@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overview: one vault, two doors, three promises · Meta Brain</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/reading.css">
+<script src="assets/toc.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar">
+<a class="brand" href="index.html">Meta Brain <span>Docs</span></a>
+<nav aria-label="Primary reading paths"><a href="overview.html" aria-current="page">Map</a><a href="stage-1.html">Learning Path</a><a href="install.html">Operations</a><a href="reference.html">Reference</a></nav>
+<a class="search" href="search.html">Search <span>docs</span></a>
+</div></header>
+<div class="layout">
+<details class="mobile-nav"><summary>Menu</summary><nav aria-label="Mobile menu"><section><h2>Diagrams &amp; Overview</h2><ul><li><a href="overview.html" aria-current="page">Overview &amp; Learning Map</a></li><li><a href="uml-usecase.html">Use Case Diagram</a></li><li><a href="uml-architecture.html">Component &amp; Runtime Diagram</a></li><li><a href="uml-trust.html">Trust &amp; Data Boundary</a></li><li><a href="uml-seq1.html">Stage 1 Sequence · Backbone</a></li><li><a href="uml-seq2.html">Stage 2 Sequence · Knowledge</a></li></ul></section></nav></details>
+<nav class="sidebar" aria-label="Sidebar"><section><h2>Diagrams &amp; Overview</h2><ul><li><a href="overview.html" aria-current="page">Overview &amp; Learning Map</a></li><li><a href="uml-usecase.html">Use Case Diagram</a></li><li><a href="uml-architecture.html">Component &amp; Runtime Diagram</a></li><li><a href="uml-trust.html">Trust &amp; Data Boundary</a></li><li><a href="uml-seq1.html">Stage 1 Sequence · Backbone</a></li><li><a href="uml-seq2.html">Stage 2 Sequence · Knowledge</a></li></ul></section></nav>
+<main id="main">
+<h1>Overview: one vault, two doors, three promises</h1>
+<p class="lede">Meta Brain is a local-first second memory: all private text sits encrypted on your machine and is readable only while unlocked; AI sees exactly what you approved, at exactly the revision you pinned.</p>
+
+<div class="story-box">
+<p><strong>The scenario running through these docs:</strong> last night you pasted a research article into the vault, the AI read it and suggested “try TTL for Redis”, and this morning you open the (locked) machine asking “what did I actually decide about Redis?”. The correct answer must be: the original is intact word for word (Stage 3), the AI suggestion is still “pending” rather than your decision (Stage 2), opening the vault needs your passphrase because lock means forgetting the key (Stage 1), re-finding it takes a second no matter how full the vault is (Stage 4), and everything still runs smoothly after a year of upgrades (Stage 5).</p>
+</div>
+
+<details class="mobile-toc"><summary>On this page</summary><ol><li><a href="#actors">Who is in the picture: 3 actors, 2 doors</a></li><li><a href="#promises">Three architectural promises</a></li><li><a href="#maps">Map: 5 interactive diagrams</a></li><li><a href="#start-using">Up and running in 15 minutes</a></li></ol></details><h2 id="actors">Who is in the picture: 3 actors, 2 doors</h2>
+<p><strong>Owner (you)</strong> enters through <code>ControlPipe</code>: full rights — lock/unlock the vault, write/edit/delete, approve sharing, back up. <strong>AI agents</strong> enter through <code>AgentPipe</code>: zero rights by default; to read they must request, and only your approval mints a single-use token for a correctly scoped session. <strong>Background loops</strong> (periodic reads, index builds, reminders, synthesis jobs) run only while unlocked and always yield to you. The two doors are decided by two different pipe listeners, never by claims inside a message. Details in <a href="stage-1.html#ipc">Stage 1</a> and the <a href="uml-trust.html">Trust Boundary</a> diagram.</p>
+
+<h2 id="promises">Three architectural promises</h2>
+<p><strong>1. Never attribute anyone's words to you.</strong> Every knowledge fragment carries 6 independent axes (kind, author, recorder, formation, evidence, abstraction); AI/tool words can never become “you confirmed”; concurrent edits must hit the exact revision. See <a href="stage-2.html">Stage 2</a>.</p>
+<p><strong>2. Outside data enters clean.</strong> Enroll first (fingerprint the bytes) → preview → sign → periodic reads with layered vetoes; unknown records are refused at their exact offset, tails preserved, interpretation stopped. See <a href="stage-3.html">Stage 3</a>.</p>
+<p><strong>3. Fast search without leaks; stale is reported as stale.</strong> The index is a fully encrypted rebuildable derivative — lost index is rebuilt from the source, never a second truth; literal matches outrank semantic neighbours; old revisions keep their stale flag; gaps get gap notices. See <a href="stage-4.html">Stage 4</a>.</p>
+
+<h2 id="maps">Map: 5 interactive diagrams</h2>
+<p>Read from general to specific: <a href="uml-usecase.html">Use Case</a> (actors × subsystems) → <a href="uml-architecture.html">Component &amp; Runtime</a> (processes, pipes, stores, the frozen legacy zone) → <a href="uml-trust.html">Trust Boundary</a> (two pipes, SID, key lifecycle, DPAPI) → <a href="uml-seq1.html">Stage 1 Sequence</a> (unlock → approve → redeem → double-checked read → lock) → <a href="uml-seq2.html">Stage 2 Sequence</a> (write → propose → review → lifecycle → relations). Click any step to see files, lines and invariants.</p>
+
+<h2 id="start-using">Up and running in 15 minutes</h2>
+<p>Install via the <a href="install.html">installation guide</a> (download the release, verify SHA-256, <code>lifecycle start</code>, <code>owner provision/unlock</code>), then follow the <a href="workflows.html">business workflows</a> task by task. Look up every command in the <a href="commands.html">command index</a>; to carry these practices into other projects, take the <a href="skills.html">skills</a>.</p>
+
+<footer><a href="https://github.com/triet4p/my-meta-brain/issues">Docs feedback</a><span>Meta Brain v2.0.1</span></footer>
+</main>
+<aside class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#actors">Who is in the picture: 3 actors, 2 doors</a></li><li><a href="#promises">Three architectural promises</a></li><li><a href="#maps">Map: 5 interactive diagrams</a></li><li><a href="#start-using">Up and running in 15 minutes</a></li></ol></aside>
+</div>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skills for projects: carry the workflows elsewhere · Meta Brain</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/reading.css">
+<script src="assets/toc.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar">
+<a class="brand" href="index.html">Meta Brain <span>Docs</span></a>
+<nav aria-label="Primary reading paths"><a href="overview.html">Map</a><a href="stage-1.html">Learning Path</a><a href="install.html" class="path-active">Operations</a><a href="reference.html">Reference</a></nav>
+<a class="search" href="search.html">Search <span>docs</span></a>
+</div></header>
+<div class="layout">
+<details class="mobile-nav"><summary>Menu</summary><nav aria-label="Mobile menu"><section><h2>Install &amp; Use</h2><ul><li><a href="install.html">Installation</a></li><li><a href="workflows.html">Business Workflows</a></li><li><a href="commands.html">CLI Command Index</a></li><li><a href="skills.html" aria-current="page">Skills for Projects</a></li></ul></section></nav></details>
+<nav class="sidebar" aria-label="Sidebar"><section><h2>Install &amp; Use</h2><ul><li><a href="install.html">Installation</a></li><li><a href="workflows.html">Business Workflows</a></li><li><a href="commands.html">CLI Command Index</a></li><li><a href="skills.html" aria-current="page">Skills for Projects</a></li></ul></section></nav>
+<main id="main"><p class="crumb"><a href="install.html">Operations</a> <span aria-hidden="true">/</span> Install &amp; Use</p>
+<h1>Skills for projects: carry the workflows elsewhere</h1>
+<p class="lede">Each skill distills one business workflow into an ordered, agent-readable command sequence with refusal handling. Skills are self-contained folders — install one with the CLI, or copy it by hand, and it works wherever the Meta Brain CLI is installed.</p>
+
+<details class="mobile-toc"><summary>On this page</summary><ol><li><a href="#catalog">The five skills</a></li><li><a href="#install-cli">Install via CLI</a></li><li><a href="#install-manual">Install by hand</a></li><li><a href="#why-split">Why five skills, not one</a></li></ol></details><h2 id="catalog">The five skills</h2>
+<div class="table"><table>
+<thead><tr><th>Skill</th><th>It teaches an agent to</th><th>Source flow</th></tr></thead>
+<tbody>
+<tr><td><a href="https://github.com/triet4p/my-meta-brain/blob/main/skills/metabrain-capture/SKILL.md"><code>metabrain-capture</code></a></td><td>Enroll sources cleanly: preview → sign → fingerprint → consent → refresh</td><td><a href="stage-3.html">Stage 3</a></td></tr>
+<tr><td><a href="https://github.com/triet4p/my-meta-brain/blob/main/skills/metabrain-review/SKILL.md"><code>metabrain-review</code></a></td><td>Review proposals and suggestions without laundering authorship</td><td><a href="stage-2.html">Stage 2</a></td></tr>
+<tr><td><a href="https://github.com/triet4p/my-meta-brain/blob/main/skills/metabrain-share/SKILL.md"><code>metabrain-share</code></a></td><td>Share with agents under an explicit frozen scope</td><td><a href="stage-1.html">Stage 1</a></td></tr>
+<tr><td><a href="https://github.com/triet4p/my-meta-brain/blob/main/skills/metabrain-recall/SKILL.md"><code>metabrain-recall</code></a></td><td>Recall honestly: literal-first search, pins, verbatim packs</td><td><a href="stage-4.html">Stage 4</a></td></tr>
+<tr><td><a href="https://github.com/triet4p/my-meta-brain/blob/main/skills/metabrain-maintain/SKILL.md"><code>metabrain-maintain</code></a></td><td>Sealed backups, true deletion, lossless upgrades</td><td><a href="stage-5.html">Stage 5</a></td></tr>
+</tbody>
+</table></div>
+
+<h2 id="install-cli">Install via CLI</h2>
+<p>From any machine with the Meta Brain CLI — no vault or service needed:</p>
+<p><code>metabrain skills install --source github:triet4p/my-meta-brain --skill metabrain-capture --into &lt;project-skills-dir&gt;</code></p>
+<p>Omit <code>@&lt;ref&gt;</code> to take <code>main</code>; pass <code>--overwrite true</code> to replace an existing install. The download must be a UTF-8 <code>SKILL.md</code> whose frontmatter names the requested skill, otherwise nothing is written.</p>
+
+<h2 id="install-manual">Install by hand</h2>
+<p>Copy one skill folder, preserving its name, into the target project's skills directory. No build step, no network call. Each <code>SKILL.md</code> carries its own trigger description, ordered workflow, refusal table and reference links.</p>
+
+<h2 id="why-split">Why five skills, not one</h2>
+<p>Each skill matches one vault boundary and one failure mode: smuggled intake (capture), laundered authorship (review), over-shared scope (share), dishonest recall (recall), lost vault (maintain). An agent loads only the workflow it is doing — smaller context, fewer wrong commands, and a refusal in one skill never needs knowledge of another.</p>
+
+<footer><a href="https://github.com/triet4p/my-meta-brain/issues">Docs feedback</a><span>Meta Brain v2.0.1</span></footer>
+</main>
+<aside class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#catalog">The five skills</a></li><li><a href="#install-cli">Install via CLI</a></li><li><a href="#install-manual">Install by hand</a></li><li><a href="#why-split">Why five skills, not one</a></li></ol></aside>
+</div>
+</body>
+</html>

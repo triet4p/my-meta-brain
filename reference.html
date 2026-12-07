@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reference: processes, stores, words, codes · Meta Brain</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/reading.css">
+<script src="assets/toc.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar">
+<a class="brand" href="index.html">Meta Brain <span>Docs</span></a>
+<nav aria-label="Primary reading paths"><a href="overview.html">Map</a><a href="stage-1.html">Learning Path</a><a href="install.html">Operations</a><a href="reference.html" aria-current="page">Reference</a></nav>
+<a class="search" href="search.html">Search <span>docs</span></a>
+</div></header>
+<div class="layout">
+<details class="mobile-nav"><summary>Menu</summary><nav aria-label="Mobile menu"><section><h2>Lookup</h2><ul><li><a href="reference.html" aria-current="page">Machines, Stores &amp; Error Codes</a></li></ul></section></nav></details>
+<nav class="sidebar" aria-label="Sidebar"><section><h2>Lookup</h2><ul><li><a href="reference.html" aria-current="page">Machines, Stores &amp; Error Codes</a></li></ul></section></nav>
+<main id="main">
+<h1>Reference: processes, stores, words, codes</h1>
+<p class="lede">One page to answer “where does it run, who writes what, what does this word mean, what does this code mean”.</p>
+
+<details class="mobile-toc"><summary>On this page</summary><ol><li><a href="#processes">Processes &amp; channels</a></li><li><a href="#stores">Who writes which store</a></li><li><a href="#vocabulary">Words that must not be mixed</a></li><li><a href="#errors">Error codes you will actually meet</a></li></ol></details><h2 id="processes">Processes &amp; channels</h2>
+<div class="table"><table>
+<thead><tr><th>Process / channel</th><th>Role</th><th>Listens / writes what</th></tr></thead>
+<tbody>
+<tr><td><code>MetaBrain.Connections</code> (service host)</td><td>The one shared host</td><td>Owns the vault lifecycle, both named pipes, background loops, the browser bridge.</td></tr>
+<tr><td><code>ControlPipe</code></td><td>Owner channel</td><td>Local named pipe; OS SID must equal the owner SID before one byte is read.</td></tr>
+<tr><td><code>AgentPipe</code></td><td>Agent channel</td><td>Local named pipe; agent requests, redemption and scoped reads only.</td></tr>
+<tr><td><code>metabrain.exe</code> / <code>MetaBrain.Cli.exe</code></td><td>Owner CLI</td><td>Reads/writes only through <code>ControlPipe</code>; holds no key, no vault files.</td></tr>
+<tr><td>MCP bridge</td><td>Agent surface</td><td>Reads/writes only through <code>AgentPipe</code>; carries handoff/session file paths, never raw tokens.</td></tr>
+<tr><td>Document bridge</td><td>Expiring browser editor</td><td>Loopback HTTP on a random port (<code>127.0.0.1</code>), one session pinned to file + revision + unlock epoch.</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="stores">Who writes which store</h2>
+<div class="table"><table>
+<thead><tr><th>Store file</th><th>Holds</th><th>Writer</th></tr></thead>
+<tbody>
+<tr><td><code>vault-header.json</code></td><td>Salt, KDF rounds, two wrapped data keys (plaintext envelope, AEAD-bound)</td><td>Provision / re-wrap only</td></tr>
+<tr><td><code>manifest.enc</code></td><td>Canonical record table: IDs, zones, revisions, storage names</td><td>Atomic rewrite per committed write</td></tr>
+<tr><td><code>scope-grants.enc</code></td><td>Access requests, frozen scopes, token verifiers, consumed tombstones, unlock epoch</td><td>Owner approvals, single-use redemption</td></tr>
+<tr><td><code>recall-policy.enc</code></td><td>Pin / demote / archive dispositions</td><td>Owner recall acts only</td></tr>
+<tr><td><code>published-catalog.json</code></td><td>Public triplets (ID, label, description) — no bodies, no paths</td><td>Owner publish / withdraw</td></tr>
+<tr><td><code>private-index/index.v1.bin</code></td><td>Encrypted search generation (rebuildable derivative)</td><td>Owner-triggered rebuilds</td></tr>
+<tr><td><code>workspace/*</code></td><td>Encrypted desk tree, revisions, anchors, tombstones</td><td>Workspace store commits</td></tr>
+<tr><td><code>*.mbv</code> / journal files</td><td>Per-record ciphertext, ingestion journals, preserved bytes (all encrypted)</td><td>Service commits; reaped on reconcile</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="vocabulary">Words that must not be mixed</h2>
+<div class="table"><table>
+<thead><tr><th>Word</th><th>Means</th><th>Not</th><th>See</th></tr></thead>
+<tbody>
+<tr><td>Zone</td><td>Access boundary in the envelope</td><td>A topic group</td><td><a href="stage-2.html#axes">Stage 2</a></td></tr>
+<tr><td>Collection</td><td>Topic grouping outside the envelope</td><td>A permission</td><td><a href="commands.html#share">commands</a></td></tr>
+<tr><td>Enroll</td><td>Introduce a source (identity + fingerprint)</td><td>Consent to read it</td><td><a href="stage-3.html#enroll">Stage 3</a></td></tr>
+<tr><td>Preview</td><td>Look without touching</td><td>Enroll, approve, publish</td><td><a href="workflows.html">workflows</a></td></tr>
+<tr><td>Proposal</td><td>Pending agent suggestion</td><td>Knowledge</td><td><a href="stage-2.html#proposals">Stage 2</a></td></tr>
+<tr><td>Stale</td><td>Superseded but kept for reference</td><td>Deleted or wrong</td><td><a href="stage-4.html#stale">Stage 4</a></td></tr>
+<tr><td>Purge</td><td>Forever, ID reserved, never re-enrollable</td><td>Burial (tombstone) or revoke</td><td><a href="stage-5.html#purge">Stage 5</a></td></tr>
+<tr><td>Recall disposition</td><td>Pin / demote / archive a suggestion's rank</td><td>Editing content or the index</td><td><a href="stage-2.html#lifecycle">Stage 2</a></td></tr>
+</tbody>
+</table></div>
+
+<h2 id="errors">Error codes you will actually meet</h2>
+<div class="table"><table>
+<thead><tr><th>Code</th><th>Meaning</th><th>Next step</th></tr></thead>
+<tbody>
+<tr><td><code>vault_locked</code></td><td>Vault is locked; private reads refused</td><td><code>owner unlock</code></td></tr>
+<tr><td><code>unauthorized</code></td><td>SID or channel mismatch</td><td>Use the right pipe and OS account</td></tr>
+<tr><td><code>source_folder_preview_expired</code> / <code>source_folder_preview_stale</code></td><td>Preview ticket used/expired, or folder changed since preview</td><td>Preview again, confirm promptly</td></tr>
+<tr><td><code>source_folder_reparse_point</code> / <code>source_folder_outside_root</code></td><td>Symlink boundary hit</td><td>Remove the link or narrow the root</td></tr>
+<tr><td><code>journal_conflict</code></td><td>Concurrent write on one generation; loser refused</td><td>Retry (the winner's data stands)</td></tr>
+<tr><td><code>search_index_stale</code></td><td>Index predates the canonical set</td><td><code>owner index-rebuild</code></td></tr>
+<tr><td><code>workspace_conflict</code></td><td>Edited revision moved under you</td><td>Reopen at the new revision; your draft stays</td></tr>
+<tr><td><code>session_expired</code></td><td>Bridge/agent session ended (expiry or lock)</td><td><code>open</code> again / redeem again</td></tr>
+<tr><td><code>resource_purged</code></td><td>ID is in the purge ledger</td><td>It cannot come back; pick a new identity</td></tr>
+<tr><td><code>relation_cycle</code></td><td>Link would close an evidence cycle</td><td>Use <code>related_to</code> or restructure</td></tr>
+</tbody>
+</table></div>
+
+<footer><a href="https://github.com/triet4p/my-meta-brain/issues">Docs feedback</a><span>Meta Brain v2.0.1</span></footer>
+</main>
+<aside class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#processes">Processes &amp; channels</a></li><li><a href="#stores">Who writes which store</a></li><li><a href="#vocabulary">Words that must not be mixed</a></li><li><a href="#errors">Error codes you will actually meet</a></li></ol></aside>
+</div>
+</body>
+</html>
